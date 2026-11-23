@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cdo1 (P60334) | UnCLAMP</title>
+  <meta name="description" content="UnCLAMP protein page for Cdo1 (P60334): metabolite correlation clusters associated with this protein across tissues and ion modes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+
+  /* Ink and surfaces */
+  --ink:        #10291a;
+  --ink-soft:   #4a6b56;
+  --ink-faint:  #7d9686;
+  --page:       #f4faf6;
+  --surface:    #ffffff;
+  --tint:       #e9f6ed;
+  --tint-deep:  #d3ecdb;
+
+  /* Greens */
+  --green-800: #0d4a28;
+  --green-700: #136b39;
+  --green-600: #1a8c4c;
+  --green-500: #39ab68;
+  --green-300: #9ad4af;
+  --green-200: #c6e6d2;
+
+  /* Lines */
+  --line:       #d8eadf;
+  --line-firm:  #a8d2b8;
+
+  /* Coefficient encoding: intensity carries strength, side of zero carries sign */
+  --bar-weak:   #a9d7bb;
+  --bar-strong: #13713d;
+
+  /* Chart grid: label column / track column. The bar rows, the axis and the
+     threshold guides all read these, so they stay in register. */
+  --label-col: 34%;
+  --track-col: 64%;
+
+  --radius-card: 14px;
+  --radius-sm: 7px;
+  --focus: #136b39;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--green-700); text-underline-offset: 2px; }
+a:hover { color: var(--green-800); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(13, 74, 40, 0.03);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.brand-name b { color: var(--green-600); font-weight: 700; }
+
+.brand-expansion {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink-soft);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+
+.main-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--green-700);
+  border-bottom-color: var(--green-500);
+}
+
+/* ---------- Page frame ---------- */
+
+.page-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 28px 56px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-faint);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--green-700); text-decoration: underline; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 13.5px; }
+.breadcrumb .sep { color: var(--green-300); }
+
+/* ---------- Protein hero ---------- */
+
+.feature-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green-600);
+  border-radius: var(--radius-card);
+  padding: 22px 26px 0;
+  margin-bottom: 18px;
+}
+
+.feature-kicker {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+/* The accession sits with the gene symbol: the gene names the protein, the
+   accession identifies it. */
+h1 .accession-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--line-firm);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.22em;
+  white-space: nowrap;
+}
+
+h1 .accession-badge a { text-decoration: none; }
+h1 .accession-badge a:hover { text-decoration: underline; }
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  background: var(--tint);
+  border: 1px solid var(--line-firm);
+  color: var(--green-800);
+}
+
+.tag .tag-key { color: var(--ink-soft); }
+.tag .tag-value { font-weight: 600; }
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--line);
+  margin: 0 -26px;
+}
+
+.stat {
+  padding: 14px 26px 18px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: 0; }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-value .of {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+/* A measure that needs explaining: hovering the label gives the short version,
+   clicking it goes to the fuller account on the About page. */
+.stat-help {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-firm);
+  cursor: help;
+}
+
+.stat-help:hover {
+  color: var(--green-700);
+  border-bottom-color: var(--green-500);
+}
+
+/* N_eff is reported per tissue, so this cell holds one value per tissue. */
+.neff-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+
+.neff { display: inline-flex; align-items: baseline; gap: 6px; }
+
+.neff-tissue {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+.neff-none { font-family: var(--sans); font-size: 14px; color: var(--ink-faint); }
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(0deg, var(--tint) 0%, #f8fcfa 100%);
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.panel-note { font-size: 13.5px; color: var(--ink-soft); }
+
+.association-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.95fr) minmax(620px, 1.75fr);
+  align-items: start;
+}
+
+.subpanel { min-width: 0; }
+.subpanel + .subpanel { border-left: 1px solid var(--line); }
+
+.subpanel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subpanel-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--green-800);
+}
+
+.subpanel-head .count { color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Coefficient chart ---------- */
+/* Rendered by the page script from the JSON data island, into the same markup
+   the other UnCLAMP charts use. */
+
+.chart-wrap { padding: 18px 10px 14px 8px; }
+
+.chart-plot { position: relative; }
+
+.bar-row,
+.chart-axis-row,
+.axis-label-row {
+  display: grid;
+  grid-template-columns: var(--label-col) var(--track-col);
+  width: 100%;
+}
+
+.bar-row {
+  align-items: center;
+  min-height: 42px;
+}
+
+.bar-label {
+  text-align: right;
+  padding-right: 13px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track { height: 26px; position: relative; min-width: 0; }
+
+.row-zero-line {
+  position: absolute;
+  left: var(--zero-position);
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #466b54;
+  z-index: 2;
+}
+
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 20px;
+  background: var(--bar-weak);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.bar.positive { left: var(--zero-position); width: var(--bar-width); border-radius: 0 2px 2px 0; }
+.bar.negative { right: calc(100% - var(--zero-position)); width: var(--bar-width); border-radius: 2px 0 0 2px; }
+
+.bar-row.is-strong .bar { background: var(--bar-strong); }
+.bar-row.is-strong .bar-label { font-weight: 600; }
+.bar-row.is-strong .bar-value { color: var(--green-800); font-weight: 600; }
+
+.bar-value {
+  position: absolute;
+  top: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.positive-value { left: calc(var(--zero-position) + var(--bar-width) + 7px); }
+.negative-value { right: calc((100% - var(--zero-position)) + var(--bar-width) + 7px); }
+
+/* Long bars carry their value inside, so it never runs off the chart. */
+.bar-row .bar-value.value-inside { color: var(--green-800); }
+.bar-row.is-strong .bar-value.value-inside { color: #ffffff; }
+.positive-value.value-inside { left: auto; right: calc(100% - var(--zero-position) - var(--bar-width) + 7px); }
+.negative-value.value-inside { right: auto; left: calc(var(--zero-position) - var(--bar-width) + 7px); }
+
+.threshold-guides {
+  position: absolute;
+  left: var(--label-col);
+  width: var(--track-col);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--green-500);
+  opacity: 0.6;
+}
+
+.chart-axis-row { margin-top: 2px; }
+
+.tick-track {
+  position: relative;
+  height: 28px;
+  border-top: 1px solid #466b54;
+}
+
+.chart-tick {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+.chart-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 4px;
+  background: #466b54;
+}
+
+.axis-label {
+  text-align: center;
+  margin: 1px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.chart-empty { padding: 18px 16px; color: var(--ink-soft); font-size: 14px; }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+
+.swatch {
+  width: 22px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--bar-weak);
+  flex: 0 0 auto;
+}
+.swatch.strong { background: var(--bar-strong); }
+.swatch.guide-swatch {
+  background: none;
+  border-left: 1px dashed var(--green-500);
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 12px;
+  padding: 12px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #f8fcfa;
+}
+
+.filters label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.filters input,
+.filters select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--line-firm);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.filters input:focus,
+.filters select:focus { border-color: var(--green-500); }
+
+.shown-count { font-size: 13px; color: var(--ink-faint); font-family: var(--mono); }
+
+/* ---------- Cluster table ---------- */
+
+.table-card { display: flex; flex-direction: column; }
+
+.table-scroll {
+  overflow: auto;
+  max-height: 700px;
+  flex: 1 1 auto;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+#cluster-table col.c-cluster { width: 124px; }
+#cluster-table col.c-tissue { width: 140px; }
+#cluster-table col.c-mode { width: 88px; }
+#cluster-table col.c-annotation { width: auto; }
+#cluster-table col.c-coeff { width: 134px; }
+#cluster-table col.c-explore { width: 84px; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tint-deep);
+  color: var(--green-800);
+  border-bottom: 1px solid var(--line-firm);
+  text-align: left;
+  padding: 9px 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+thead th[data-sort] { cursor: pointer; }
+thead th[data-sort]:hover { background: #c6e4d1; }
+
+.th-label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.sort-arrow { font-size: 11px; color: var(--green-600); }
+
+tbody td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #ebf4ee;
+  vertical-align: top;
+}
+
+tbody tr:hover { background: var(--tint); }
+tbody tr.is-strong { background: #f3fbf6; }
+tbody tr.is-strong:hover { background: var(--tint); }
+
+.cluster-name { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+.annotation-cell { overflow-wrap: anywhere; line-height: 1.3; }
+.annotation-note { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
+.muted, .not-annotated { color: var(--ink-faint); }
+
+.coef-cell { white-space: nowrap; }
+
+.coef {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+tr.is-strong .coef {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 7px;
+  border-radius: 999px;
+  background: #d8efe1;
+  border: 1px solid var(--green-300);
+  color: var(--green-800);
+  font-weight: 600;
+  cursor: help;
+}
+
+tr.is-strong .coef::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bar-strong);
+  flex: 0 0 auto;
+}
+
+.explore-links { white-space: nowrap; font-size: 13.5px; }
+.explore-links a { text-decoration: none; font-weight: 500; }
+.explore-links a:hover { text-decoration: underline; }
+
+.table-note {
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: #f8fcfa;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Info box ---------- */
+
+.info-box {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid var(--line-firm);
+  border-left: 3px solid var(--green-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.info-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.info-box strong { font-weight: 600; }
+.info-box p { margin: 5px 0 0; color: var(--ink-soft); max-width: 78ch; }
+
+/* Developer-only identifier: intentionally invisible on the page. */
+.developer-id {
+  color: var(--page);
+  background: var(--page);
+  font-size: 1px;
+  line-height: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .association-grid { grid-template-columns: 1fr; }
+  .subpanel + .subpanel { border-left: 0; border-top: 1px solid var(--line); }
+  :root { --label-col: 24%; --track-col: 74%; }
+}
+
+@media (max-width: 1040px) {
+  .brand-expansion { display: none; }
+}
+
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { padding: 12px 16px; }
+  .page-shell { padding: 16px 14px 40px; }
+  .brand-name { font-size: 24px; }
+  .main-nav { gap: 18px; font-size: 14px; }
+  .feature-head { padding: 18px 18px 0; }
+  .stat-strip { margin: 0 -18px; }
+  .stat { padding: 12px 18px 14px; }
+  .stat-value { font-size: 17px; }
+  h1 .accession-badge { font-size: 13px; margin-left: 6px; }
+  .chart-wrap { padding: 14px 6px 10px 6px; }
+  :root { --label-col: 36%; --track-col: 62%; }
+  .bar-label { font-size: 11.5px; padding-right: 8px; }
+  .bar-value { font-size: 11px; }
+  .chart-tick { font-size: 10px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../proteins.html">Proteins</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <strong>P60334</strong>
+    </nav>
+
+    <section class="feature-head">
+      <p class="feature-kicker">Protein</p>
+      <h1>Cdo1<span class="accession-badge"><a href="https://www.uniprot.org/uniprotkb/P60334/entry" target="_blank" rel="noopener noreferrer" title="Open P60334 in UniProt">P60334</a></span></h1>
+
+      <div class="feature-tags">
+        <span class="tag"><span class="tag-key">Tissues</span> <span class="tag-value">Brown adipose tissue; Liver</span></span>
+        <span class="tag"><span class="tag-key">Ion modes</span> <span class="tag-value">ESI−; ESI+</span></span>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt class="stat-label">Correlation clusters</dt>
+          <dd class="stat-value">42</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Annotated clusters</dt>
+          <dd class="stat-value">27<span class="of">of 42</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label"><a class="stat-help" href="../about.html#specificity" title="N_eff, the effective number of correlated clusters for this protein. Higher means its signal is spread across more clusters; near 1 means it is concentrated in a single cluster. Click for the full definition on the About page.">Specificity (N_eff)</a></dt>
+          <dd class="stat-value"><span class="neff-list"><span class="neff"><span class="neff-tissue">BAT</span>1.50</span><span class="neff"><span class="neff-tissue">Liver</span>3.15</span></span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Strong correlations</dt>
+          <dd class="stat-value">6<span class="of">of 42</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel associations-panel">
+      <div class="panel-title">
+        <h2>Metabolite correlation clusters associated with this protein</h2>
+        <span class="panel-note">Peak coefficients above 0.257 or below −0.255 are strong correlations in this dataset.</span>
+      </div>
+
+      <div class="association-grid">
+        <section class="subpanel chart-card" aria-labelledby="chart-title">
+          <div class="subpanel-head">
+            <h3 id="chart-title">Strongest cluster coefficients</h3>
+            <span class="count" id="chart-count"></span>
+          </div>
+          <div class="chart-wrap" id="cluster-chart" aria-label="Cluster coefficient bar chart"></div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </section>
+
+        <section class="subpanel table-card" aria-labelledby="table-title">
+          <div class="subpanel-head">
+            <h3 id="table-title">All correlation clusters <span class="count">(n = 42)</span></h3>
+            <span class="shown-count" id="shown-count"></span>
+          </div>
+
+          <div class="filters">
+            <label>Search
+              <input id="cluster-search" type="search" placeholder="Cluster or metabolite">
+            </label>
+            <label>Tissue
+              <select id="tissue-filter">
+                <option value="all">All</option>
+                  <option value="Brown adipose tissue">Brown adipose tissue</option>
+                  <option value="Liver">Liver</option>
+              </select>
+            </label>
+            <label>Ion mode
+              <select id="mode-filter">
+                <option value="all">All</option>
+                  <option value="ESI−">ESI−</option>
+                  <option value="ESI+">ESI+</option>
+              </select>
+            </label>
+            <label>Annotation
+              <select id="annotation-filter">
+                <option value="all">All</option>
+                <option value="annotated">Annotated</option>
+                <option value="unannotated">Not annotated</option>
+              </select>
+            </label>
+            <label>Correlation
+              <select id="strength-filter">
+                <option value="all">All</option>
+                <option value="strong">Strong only</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-scroll" tabindex="0">
+            <table id="cluster-table">
+              <colgroup>
+                <col class="c-cluster">
+                <col class="c-tissue">
+                <col class="c-mode">
+                <col class="c-annotation">
+                <col class="c-coeff">
+                <col class="c-explore">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th data-sort="cluster"><span class="th-label">Cluster <span class="sort-arrow">&#8597;</span></span></th>
+                  <th data-sort="tissue"><span class="th-label">Tissue <span class="sort-arrow">&#8597;</span></span></th>
+                  <th data-sort="mode"><span class="th-label">Ion mode <span class="sort-arrow">&#8597;</span></span></th>
+                  <th data-sort="annotation"><span class="th-label">Annotated metabolite(s) <span class="sort-arrow">&#8597;</span></span></th>
+                  <th data-sort="coefficient" aria-sort="descending"><span class="th-label">Peak coefficient <span class="sort-arrow">&#8595;</span></span></th>
+                  <th><span class="th-label">Explore</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_BPcluster03"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="2.896387066"
+                  data-annotated="yes"
+                  data-search="p60334_bpcluster03 hypotaurine; l-threonine">
+                  <td class="cluster-name">BPcluster03</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>Hypotaurine; L-Threonine</div>
+                    <div class="annotation-note">7 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">2.89639</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster03.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_BNcluster06"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="2.309502833"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster06 hypotaurine">
+                  <td class="cluster-name">BNcluster06</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>Hypotaurine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">2.30950</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster06.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_LNcluster06"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="0.68284461"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster06 hypotaurine">
+                  <td class="cluster-name">LNcluster06</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>Hypotaurine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">0.68284</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster06.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_LPcluster08"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.625418021"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster08 hypotaurine">
+                  <td class="cluster-name">LPcluster08</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>Hypotaurine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">0.62542</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster08.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_BNcluster05"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.423823637"
+                  data-annotated="no"
+                  data-search="p60334_bncluster05 ">
+                  <td class="cluster-name">BNcluster05</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">0.42382</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster05.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row is-strong"
+                  data-cluster="P60334_LPcluster18"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.36600886"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster18 ">
+                  <td class="cluster-name">LPcluster18</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef" title="Strong correlation">0.36601</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster18.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster10"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.196035498"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster10 l-lysine; glutaryl-l-carnitine; o-[(2e)-hexenedioyl]carnitine">
+                  <td class="cluster-name">LPcluster10</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>L-Lysine; Glutaryl-L-carnitine; O-[(2E)-hexenedioyl]carnitine</div>
+                    <div class="annotation-note">4 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.19604</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster10.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster07"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.179699007"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster07 ">
+                  <td class="cluster-name">LPcluster07</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.17970</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster07.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster04"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.1756516493"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster04 dl-alanine or beta-alanine">
+                  <td class="cluster-name">BNcluster04</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>DL-Alanine or beta-alanine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.17565</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster04.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster03"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.17222"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster03 l-proline; l-methionine">
+                  <td class="cluster-name">BNcluster03</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Proline; L-Methionine</div>
+                    <div class="annotation-note">5 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.17222</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster03.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster08"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.1708461547"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster08 l-glutamic acid; dl-3-aminoisobutyric acid and/or υ-aminobutyric acid (gaba); n-methyl-l-glutamic acid">
+                  <td class="cluster-name">BNcluster08</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Glutamic acid; DL-3-Aminoisobutyric acid AND/OR Υ-Aminobutyric acid (GABA); N-Methyl-L-glutamic acid</div>
+                    <div class="annotation-note">7 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.17085</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster08.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BPcluster06"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="0.167649968"
+                  data-annotated="yes"
+                  data-search="p60334_bpcluster06 n-methyl-l-glutamic acid">
+                  <td class="cluster-name">BPcluster06</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>N-Methyl-L-glutamic acid</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.16765</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster06.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster04"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="0.1401597"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster04 l-valine">
+                  <td class="cluster-name">LNcluster04</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Valine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.14016</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster04.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BPcluster02"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="0.124258219"
+                  data-annotated="yes"
+                  data-search="p60334_bpcluster02 l-proline">
+                  <td class="cluster-name">BPcluster02</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>L-Proline</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.12426</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster02.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster07"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.100398614"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster07 l-serine; n-acetyl-l-phenylalanine">
+                  <td class="cluster-name">BNcluster07</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Serine; N-Acetyl-L-phenylalanine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.10040</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster07.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster02"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.091258487"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster02 l-valine">
+                  <td class="cluster-name">BNcluster02</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Valine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.09126</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster02.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster19"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.08566544"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster19 ">
+                  <td class="cluster-name">LPcluster19</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.08567</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster19.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster16"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.077788869"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster16 ">
+                  <td class="cluster-name">LPcluster16</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.07779</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster16.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster14"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.076912049"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster14 n-methyl-l-glutamic acid">
+                  <td class="cluster-name">LPcluster14</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>N-Methyl-L-glutamic acid</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.07691</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster14.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BPcluster01"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="0.074507904"
+                  data-annotated="no"
+                  data-search="p60334_bpcluster01 ">
+                  <td class="cluster-name">BPcluster01</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.07451</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster01.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BPcluster05"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="0.0729528851"
+                  data-annotated="yes"
+                  data-search="p60334_bpcluster05 l-glutamic acid; cytidine 5&#39;-diphosphocholine">
+                  <td class="cluster-name">BPcluster05</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>L-Glutamic acid; Cytidine 5&#39;-diphosphocholine</div>
+                    <div class="annotation-note">4 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.07295</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster05.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster01"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.05264038"
+                  data-annotated="no"
+                  data-search="p60334_bncluster01 ">
+                  <td class="cluster-name">BNcluster01</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.05264</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster01.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster15"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.051861864"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster15 ">
+                  <td class="cluster-name">LPcluster15</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.05186</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster15.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster02"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.051606012"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster02 ">
+                  <td class="cluster-name">LPcluster02</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.05161</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster02.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster20"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.045619405"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster20 n-acetyl-dl-glutamic acid">
+                  <td class="cluster-name">LPcluster20</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>N-Acetyl-DL-glutamic acid</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.04562</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster20.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster11"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.03109185"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster11 ">
+                  <td class="cluster-name">LPcluster11</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.03109</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster11.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BNcluster09"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI−"
+                  data-coefficient="0.021467809"
+                  data-annotated="yes"
+                  data-search="p60334_bncluster09 n-acetyl-dl-glutamic acid">
+                  <td class="cluster-name">BNcluster09</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>N-Acetyl-DL-glutamic acid</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.02147</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BNcluster09.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster05"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="0.02141791"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster05 l-threonine">
+                  <td class="cluster-name">LNcluster05</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>L-Threonine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">0.02142</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster05.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster12"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.02140831"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster12 formiminoglutamic acid">
+                  <td class="cluster-name">LPcluster12</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>Formiminoglutamic Acid</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.02141</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster12.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster03"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.020402819"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster03 ">
+                  <td class="cluster-name">LPcluster03</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.02040</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster03.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster04"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.01709196"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster04 ">
+                  <td class="cluster-name">LPcluster04</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.01709</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster04.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster05"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.009322254"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster05 ">
+                  <td class="cluster-name">LPcluster05</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.00932</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster05.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster17"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.006612732"
+                  data-annotated="no"
+                  data-search="p60334_lpcluster17 ">
+                  <td class="cluster-name">LPcluster17</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">0.00661</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster17.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster13"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="0.005832266"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster13 nad">
+                  <td class="cluster-name">LPcluster13</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>NAD</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.00583</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster13.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_BPcluster04"
+                  data-tissue="Brown adipose tissue"
+                  data-mode="ESI+"
+                  data-coefficient="0.003397064"
+                  data-annotated="yes"
+                  data-search="p60334_bpcluster04 l-serine">
+                  <td class="cluster-name">BPcluster04</td>
+                  <td>Brown adipose tissue</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>L-Serine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">0.00340</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_BPcluster04.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster06"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="-0.0041208374"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster06 glycerophosphocholine">
+                  <td class="cluster-name">LPcluster06</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>Glycerophosphocholine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">-0.00412</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster06.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster09"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="-0.009553334"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster09 glycerylphosphorylethanolamine">
+                  <td class="cluster-name">LPcluster09</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>Glycerylphosphorylethanolamine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">-0.00955</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster09.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster01"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="-0.02143906"
+                  data-annotated="no"
+                  data-search="p60334_lncluster01 ">
+                  <td class="cluster-name">LNcluster01</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><span class="not-annotated">Not annotated</span></td>
+                  <td class="coef-cell"><span class="coef">-0.02144</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster01.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LPcluster01"
+                  data-tissue="Liver"
+                  data-mode="ESI+"
+                  data-coefficient="-0.02665119"
+                  data-annotated="yes"
+                  data-search="p60334_lpcluster01 dl-stachydrine">
+                  <td class="cluster-name">LPcluster01</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI+</td>
+                  <td class="annotation-cell"><div>DL-Stachydrine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">-0.02665</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LPcluster01.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster07"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="-0.0438541538"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster07 glycerylphosphorylethanolamine">
+                  <td class="cluster-name">LNcluster07</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>Glycerylphosphorylethanolamine</div>
+                    <div class="annotation-note">3 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">-0.04385</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster07.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster03"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="-0.087045498"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster03 pseudouridine">
+                  <td class="cluster-name">LNcluster03</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>Pseudouridine</div>
+                    <div class="annotation-note">2 annotated features</div></td>
+                  <td class="coef-cell"><span class="coef">-0.08705</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster03.html">[cluster]</a></td>
+                </tr>
+                <tr class="cluster-row"
+                  data-cluster="P60334_LNcluster02"
+                  data-tissue="Liver"
+                  data-mode="ESI−"
+                  data-coefficient="-0.1267289259"
+                  data-annotated="yes"
+                  data-search="p60334_lncluster02 creatinine">
+                  <td class="cluster-name">LNcluster02</td>
+                  <td>Liver</td>
+                  <td class="nowrap">ESI−</td>
+                  <td class="annotation-cell"><div>Creatinine</div>
+                    <div class="annotation-note">1 annotated feature</div></td>
+                  <td class="coef-cell"><span class="coef">-0.12673</span></td>
+                  <td class="explore-links"><a href="../Cl/UnCLAMP_P60334_LNcluster02.html">[cluster]</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-note">Clusters are ranked from highest to lowest peak coefficient by default. Use the filters or sortable headings to explore the full set.</div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="info-box">
+      <div class="info-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Explore related metabolites</strong>
+        <p>Open a cluster page to see the individual mass features, annotations, intensities and coefficients supporting that protein&#8211;metabolite correlation.</p>
+      </div>
+    </aside>
+
+    <script id="protein-cluster-data" type="application/json">[{"cluster": "P60334_BNcluster01", "short_cluster": "BNcluster01", "coefficient": 0.05264038}, {"cluster": "P60334_BNcluster02", "short_cluster": "BNcluster02", "coefficient": 0.091258487}, {"cluster": "P60334_BNcluster03", "short_cluster": "BNcluster03", "coefficient": 0.17222}, {"cluster": "P60334_BNcluster04", "short_cluster": "BNcluster04", "coefficient": 0.1756516493}, {"cluster": "P60334_BNcluster05", "short_cluster": "BNcluster05", "coefficient": 0.423823637}, {"cluster": "P60334_BNcluster06", "short_cluster": "BNcluster06", "coefficient": 2.309502833}, {"cluster": "P60334_BNcluster07", "short_cluster": "BNcluster07", "coefficient": 0.100398614}, {"cluster": "P60334_BNcluster08", "short_cluster": "BNcluster08", "coefficient": 0.1708461547}, {"cluster": "P60334_BNcluster09", "short_cluster": "BNcluster09", "coefficient": 0.021467809}, {"cluster": "P60334_BPcluster01", "short_cluster": "BPcluster01", "coefficient": 0.074507904}, {"cluster": "P60334_BPcluster02", "short_cluster": "BPcluster02", "coefficient": 0.124258219}, {"cluster": "P60334_BPcluster03", "short_cluster": "BPcluster03", "coefficient": 2.896387066}, {"cluster": "P60334_BPcluster04", "short_cluster": "BPcluster04", "coefficient": 0.003397064}, {"cluster": "P60334_BPcluster05", "short_cluster": "BPcluster05", "coefficient": 0.0729528851}, {"cluster": "P60334_BPcluster06", "short_cluster": "BPcluster06", "coefficient": 0.167649968}, {"cluster": "P60334_LNcluster01", "short_cluster": "LNcluster01", "coefficient": -0.02143906}, {"cluster": "P60334_LNcluster02", "short_cluster": "LNcluster02", "coefficient": -0.1267289259}, {"cluster": "P60334_LNcluster03", "short_cluster": "LNcluster03", "coefficient": -0.087045498}, {"cluster": "P60334_LNcluster04", "short_cluster": "LNcluster04", "coefficient": 0.1401597}, {"cluster": "P60334_LNcluster05", "short_cluster": "LNcluster05", "coefficient": 0.02141791}, {"cluster": "P60334_LNcluster06", "short_cluster": "LNcluster06", "coefficient": 0.68284461}, {"cluster": "P60334_LNcluster07", "short_cluster": "LNcluster07", "coefficient": -0.0438541538}, {"cluster": "P60334_LPcluster01", "short_cluster": "LPcluster01", "coefficient": -0.02665119}, {"cluster": "P60334_LPcluster02", "short_cluster": "LPcluster02", "coefficient": 0.051606012}, {"cluster": "P60334_LPcluster03", "short_cluster": "LPcluster03", "coefficient": 0.020402819}, {"cluster": "P60334_LPcluster04", "short_cluster": "LPcluster04", "coefficient": 0.01709196}, {"cluster": "P60334_LPcluster05", "short_cluster": "LPcluster05", "coefficient": 0.009322254}, {"cluster": "P60334_LPcluster06", "short_cluster": "LPcluster06", "coefficient": -0.0041208374}, {"cluster": "P60334_LPcluster07", "short_cluster": "LPcluster07", "coefficient": 0.179699007}, {"cluster": "P60334_LPcluster08", "short_cluster": "LPcluster08", "coefficient": 0.625418021}, {"cluster": "P60334_LPcluster09", "short_cluster": "LPcluster09", "coefficient": -0.009553334}, {"cluster": "P60334_LPcluster10", "short_cluster": "LPcluster10", "coefficient": 0.196035498}, {"cluster": "P60334_LPcluster11", "short_cluster": "LPcluster11", "coefficient": 0.03109185}, {"cluster": "P60334_LPcluster12", "short_cluster": "LPcluster12", "coefficient": 0.02140831}, {"cluster": "P60334_LPcluster13", "short_cluster": "LPcluster13", "coefficient": 0.005832266}, {"cluster": "P60334_LPcluster14", "short_cluster": "LPcluster14", "coefficient": 0.076912049}, {"cluster": "P60334_LPcluster15", "short_cluster": "LPcluster15", "coefficient": 0.051861864}, {"cluster": "P60334_LPcluster16", "short_cluster": "LPcluster16", "coefficient": 0.077788869}, {"cluster": "P60334_LPcluster17", "short_cluster": "LPcluster17", "coefficient": 0.006612732}, {"cluster": "P60334_LPcluster18", "short_cluster": "LPcluster18", "coefficient": 0.36600886}, {"cluster": "P60334_LPcluster19", "short_cluster": "LPcluster19", "coefficient": 0.08566544}, {"cluster": "P60334_LPcluster20", "short_cluster": "LPcluster20", "coefficient": 0.045619405}]</script>
+
+    <!-- Developer-only identifier: intentionally visually hidden on the page. -->
+    <div class="developer-id" aria-hidden="true" data-protein-id="P60334">Protein ID: P60334</div>
+  </main>
+
+  <script>
+(() => {
+  /* Strong-correlation thresholds for this dataset. Change these two numbers to
+     retune highlighting: the chart, the table pills and the Correlation filter
+     all read them. */
+  const POS_THRESHOLD = 0.257;
+  const NEG_THRESHOLD = -0.255;
+  const TOP_N_EACH_SIDE = 5;
+
+  const isStrong = (v) => v > POS_THRESHOLD || v < NEG_THRESHOLD;
+  const fmt = (v) => v.toFixed(5);
+
+  // ---------------------------------------------------------------- chart
+  function niceStep(raw) {
+    if (!(raw > 0)) return 1;
+    const k = Math.floor(Math.log10(raw));
+    for (const m of [1, 2, 2.5, 5, 10]) {
+      const step = m * Math.pow(10, k);
+      if (step >= raw - 1e-12) return step;
+    }
+    return Math.pow(10, k + 1);
+  }
+
+  // Same axis rule as the other UnCLAMP charts: three steps on one side when
+  // every value shares a sign, otherwise whole steps either side of zero.
+  function axisRange(values) {
+    const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+    if (lo === 0 && hi === 0) return [0, 1, 1];
+    if (lo >= 0) { const s = niceStep(hi / 3); return [0, 3 * s, s]; }
+    if (hi <= 0) { const s = niceStep(-lo / 3); return [-3 * s, 0, s]; }
+    const s = niceStep((hi - lo) / 4);
+    return [-Math.ceil(-lo / s - 1e-9) * s, Math.ceil(hi / s - 1e-9) * s, s];
+  }
+
+  function stepDecimals(step) {
+    for (let d = 0; d < 10; d++) {
+      if (Math.abs(Math.round(step * 10 ** d) - step * 10 ** d) < 1e-9) return d;
+    }
+    return 4;
+  }
+
+  const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+
+  function renderChart() {
+    const holder = document.getElementById('cluster-chart');
+    const node = document.getElementById('protein-cluster-data');
+    if (!holder || !node) return;
+    const data = JSON.parse(node.textContent);
+
+    const positive = data.filter((d) => d.coefficient > 0)
+                         .sort((a, b) => b.coefficient - a.coefficient).slice(0, TOP_N_EACH_SIDE);
+    const negative = data.filter((d) => d.coefficient < 0)
+                         .sort((a, b) => a.coefficient - b.coefficient).slice(0, TOP_N_EACH_SIDE)
+                         .sort((a, b) => b.coefficient - a.coefficient);
+    const rows = positive.concat(negative);
+
+    const countNode = document.getElementById('chart-count');
+    if (!rows.length) {
+      holder.innerHTML = '<p class="chart-empty">No non-zero cluster coefficients.</p>';
+      if (countNode) countNode.textContent = '';
+      return;
+    }
+    if (countNode) countNode.textContent = rows.length + ' largest coefficients';
+
+    const [lo, hi, step] = axisRange(rows.map((d) => d.coefficient));
+    const span = hi - lo;
+    const at = (v) => (v - lo) / span * 100;          // value -> % across the track
+    const zero = at(0);
+    const dec = stepDecimals(step);
+
+    const plot = el('div', 'chart-plot');
+
+    // Dashed guides, for whichever thresholds fall inside this axis.
+    const inAxis = [NEG_THRESHOLD, POS_THRESHOLD].filter((t) => t >= lo && t <= hi);
+    if (inAxis.length) {
+      const guides = el('div', 'threshold-guides');
+      guides.setAttribute('aria-hidden', 'true');
+      inAxis.forEach((t) => {
+        const g = el('span', 'guide');
+        g.style.left = at(t).toFixed(4) + '%';
+        guides.appendChild(g);
+      });
+      plot.appendChild(guides);
+    }
+
+    const rowsWrap = el('div', 'chart-rows');
+    let strongBars = 0;
+    rows.forEach((d) => {
+      const c = d.coefficient;
+      const strong = isStrong(c);
+      if (strong) strongBars++;
+      const width = Math.abs(c) / span * 100;
+      const room = c >= 0 ? (100 - zero - width) : (zero - width);
+      const inside = room < 25 && width >= 22;
+
+      const row = el('div', 'bar-row' + (strong ? ' is-strong' : ''));
+      row.dataset.coef = c;
+      row.title = d.cluster + ' \u2014 ' + fmt(c) + (strong ? ' (strong correlation)' : '');
+
+      const label = el('div', 'bar-label');
+      label.textContent = d.short_cluster;
+      label.title = d.cluster;
+      row.appendChild(label);
+
+      const track = el('div', 'bar-track');
+      track.style.setProperty('--bar-width', width.toFixed(4) + '%');
+      track.style.setProperty('--zero-position', zero.toFixed(4) + '%');
+      const zeroLine = el('span', 'row-zero-line');
+      zeroLine.setAttribute('aria-hidden', 'true');
+      track.appendChild(zeroLine);
+      track.appendChild(el('div', 'bar ' + (c >= 0 ? 'positive' : 'negative')));
+      const value = el('span', 'bar-value ' + (c >= 0 ? 'positive' : 'negative') + '-value' + (inside ? ' value-inside' : ''));
+      value.textContent = fmt(c);
+      track.appendChild(value);
+      row.appendChild(track);
+      rowsWrap.appendChild(row);
+    });
+    plot.appendChild(rowsWrap);
+
+    const axisRow = el('div', 'chart-axis-row');
+    axisRow.setAttribute('aria-hidden', 'true');
+    axisRow.appendChild(el('div'));
+    const ticks = el('div', 'tick-track');
+    const nTicks = Math.round(span / step) + 1;
+    for (let i = 0; i < nTicks; i++) {
+      const v = lo + i * step;
+      const tick = el('span', 'chart-tick');
+      tick.style.left = (i / (nTicks - 1) * 100).toFixed(4) + '%';
+      tick.textContent = Math.abs(v) < 1e-12 ? '0' : (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(dec);
+      ticks.appendChild(tick);
+    }
+    axisRow.appendChild(ticks);
+
+    const labelRow = el('div', 'axis-label-row');
+    labelRow.appendChild(el('div'));
+    const axisLabel = el('p', 'axis-label');
+    axisLabel.textContent = 'peak coefficient';
+    labelRow.appendChild(axisLabel);
+
+    holder.innerHTML = '';
+    holder.appendChild(plot);
+    holder.appendChild(axisRow);
+    holder.appendChild(labelRow);
+
+    // Legend names only the states present on this chart.
+    const legend = document.getElementById('chart-legend');
+    if (legend) {
+      const items = [];
+      if (strongBars) items.push('<span class="legend-item"><span class="swatch strong" aria-hidden="true"></span> Strong correlation</span>');
+      if (strongBars < rows.length) items.push('<span class="legend-item"><span class="swatch" aria-hidden="true"></span> Other non-zero coefficient</span>');
+      if (inAxis.length) {
+        const shown = inAxis.map((t) => (t < 0 ? '\u2212' : '') + Math.abs(t)).join(', ');
+        items.push('<span class="legend-item"><span class="swatch guide-swatch" aria-hidden="true"></span> Threshold (' + shown + ')</span>');
+      }
+      legend.innerHTML = items.join('');
+    }
+  }
+
+  renderChart();
+
+  // ---------------------------------------------------------------- table
+  const table = document.getElementById('cluster-table');
+  if (!table) return;
+  const tbody = table.querySelector('tbody');
+  const search = document.getElementById('cluster-search');
+  const tissue = document.getElementById('tissue-filter');
+  const mode = document.getElementById('mode-filter');
+  const ann = document.getElementById('annotation-filter');
+  const strength = document.getElementById('strength-filter');
+  const count = document.getElementById('shown-count');
+  let sortKey = 'coefficient', sortDir = -1;
+
+  // Mark strong rows (also applied server-side; this keeps the two in sync
+  // if the thresholds change) and attach the hover explanation.
+  tbody.querySelectorAll('tr[data-coefficient]').forEach((tr) => {
+    const strong = isStrong(Number(tr.dataset.coefficient));
+    tr.classList.toggle('is-strong', strong);
+    const coef = tr.querySelector('.coef');
+    if (coef) {
+      if (strong) {
+        coef.title = 'Strong correlation';
+        coef.setAttribute('aria-label', coef.textContent.trim() + ' \u2014 strong correlation');
+      } else {
+        coef.removeAttribute('title');
+        coef.removeAttribute('aria-label');
+      }
+    }
+  });
+
+  function rowValue(row, key) {
+    if (key === 'coefficient') return Number(row.dataset.coefficient);
+    if (key === 'annotation') return row.dataset.search;
+    return row.dataset[key] ?? '';
+  }
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    const rows = [...tbody.querySelectorAll('tr')];
+    rows.sort((a, b) => {
+      const av = rowValue(a, sortKey), bv = rowValue(b, sortKey);
+      if (typeof av === 'number') return (av - bv) * sortDir;
+      return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: 'base' }) * sortDir;
+    });
+    rows.forEach((r) => tbody.appendChild(r));
+
+    let shown = 0;
+    rows.forEach((r) => {
+      const okQ = !q || r.dataset.search.includes(q);
+      const okT = tissue.value === 'all' || r.dataset.tissue === tissue.value;
+      const okM = mode.value === 'all' || r.dataset.mode === mode.value;
+      const okA = ann.value === 'all'
+        || (ann.value === 'annotated' && r.dataset.annotated === 'yes')
+        || (ann.value === 'unannotated' && r.dataset.annotated === 'no');
+      const okS = strength.value === 'all' || r.classList.contains('is-strong');
+      const show = okQ && okT && okM && okA && okS;
+      r.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    if (count) count.textContent = 'Showing ' + shown + ' of ' + rows.length;
+
+    table.querySelectorAll('th[data-sort]').forEach((th) => {
+      const active = th.dataset.sort === sortKey;
+      th.setAttribute('aria-sort', active ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+      const icon = th.querySelector('.sort-arrow');
+      if (icon) icon.textContent = active ? (sortDir === 1 ? '\u2191' : '\u2193') : '\u2195';
+    });
+  }
+
+  [search, tissue, mode, ann, strength].forEach((e) =>
+    e && e.addEventListener(e === search ? 'input' : 'change', apply));
+
+  table.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => {
+    const key = th.dataset.sort;
+    if (sortKey === key) sortDir *= -1;
+    else { sortKey = key; sortDir = key === 'coefficient' ? -1 : 1; }
+    apply();
+  }));
+
+  apply();
+})();
+  </script>
+</body>
+</html>

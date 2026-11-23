@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>P60334_BNcluster06 | UnCLAMP</title>
+  <meta name="description" content="UnCLAMP correlation cluster P60334_BNcluster06: mass features supporting the Cdo1 (P60334) metabolite association in brown adipose tissue.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
+  <style>
+:root {
+  color-scheme: light;
+
+  /* Ink and surfaces */
+  --ink:        #2a1a0e;
+  --ink-soft:   #7a5339;
+  --ink-faint:  #9b7a5e;
+  --page:       #fdf7f1;
+  --surface:    #ffffff;
+  --tint:       #fdeee0;
+  --tint-deep:  #fadec5;
+
+  /* Oranges */
+  --orange-800: #7a3c0c;
+  --orange-700: #a04f10;
+  --orange-600: #c96a18;
+  --orange-500: #e68a33;
+  --orange-300: #f2c094;
+  --orange-200: #f9ddc2;
+
+  /* Lines */
+  --line:       #f0ddc9;
+  --line-firm:  #e9c49a;
+
+  /* Coefficient encoding: intensity carries strength, side of zero carries sign */
+  --bar-weak:   #f6c89a;
+  --bar-strong: #c2650f;
+
+  /* Chart grid: label column / track column. The bar rows, the axis and the
+     threshold guides all read these, so they stay in register. */
+  --label-col: 42%;
+  --track-col: 56%;
+
+  --radius-card: 14px;
+  --radius-sm: 7px;
+  --focus: #a04f10;
+
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--orange-700); text-underline-offset: 2px; }
+a:hover { color: var(--orange-800); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(122, 60, 12, 0.03);
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.brand-name b { color: var(--orange-600); font-weight: 700; }
+
+.brand-expansion {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink-soft);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+
+.main-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--orange-700);
+  border-bottom-color: var(--orange-500);
+}
+
+/* ---------- Page frame ---------- */
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 28px 56px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-faint);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+.breadcrumb a:hover { color: var(--orange-700); text-decoration: underline; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 13.5px; }
+.breadcrumb .sep { color: var(--orange-300); }
+
+/* ---------- Cluster hero ---------- */
+
+.feature-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--orange-600);
+  border-radius: var(--radius-card);
+  padding: 22px 26px 0;
+  margin-bottom: 18px;
+}
+
+.feature-kicker {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  background: var(--tint);
+  border: 1px solid var(--line-firm);
+  color: var(--orange-800);
+}
+
+.tag .tag-key { color: var(--ink-soft); }
+.tag .tag-value { font-weight: 600; }
+.tag .accession { font-family: var(--mono); font-size: 12.5px; }
+.tag .adduct { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+.tag a { color: var(--orange-700); }
+.tag .internal-link { font-weight: 500; text-decoration: none; }
+.tag .internal-link:hover { text-decoration: underline; }
+
+/* The metabolite field stays quiet when no feature in the cluster is annotated. */
+.tag.metabolite { background: #fce7d2; border-color: var(--orange-300); }
+.tag.metabolite.is-empty { background: var(--page); border-color: var(--line); }
+.tag.metabolite.is-empty .tag-value { color: var(--ink-faint); font-weight: 450; }
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-top: 1px solid var(--line);
+  margin: 0 -26px;
+}
+
+.stat {
+  padding: 14px 26px 18px;
+  border-right: 1px solid var(--line);
+}
+.stat:last-child { border-right: 0; }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-value .unit,
+.stat-value .of {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(0deg, var(--tint) 0%, #fffaf5 100%);
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.panel-note { font-size: 13.5px; color: var(--ink-soft); }
+
+.association-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(640px, 1.9fr);
+  align-items: start;
+}
+
+.subpanel { min-width: 0; }
+.subpanel + .subpanel { border-left: 1px solid var(--line); }
+
+.subpanel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subpanel-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--orange-800);
+}
+
+.subpanel-head .count { color: var(--ink-faint); font-weight: 400; }
+
+/* ---------- Coefficient chart ---------- */
+/* Bar rows, threshold guides and the axis share one 42% / 56% grid, which keeps
+   the zero line, the guides and the ticks in register. The axis does not have to
+   be centred on zero, so --zero-position places it per page. */
+
+.chart-wrap { padding: 18px 10px 14px 8px; }
+
+.chart-plot { position: relative; }
+
+.bar-row,
+.chart-axis-row,
+.axis-label-row {
+  display: grid;
+  grid-template-columns: var(--label-col) var(--track-col);
+  width: 100%;
+}
+
+.bar-row {
+  align-items: center;
+  min-height: 44px;
+}
+
+.bar-label {
+  text-align: right;
+  padding-right: 13px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track { height: 26px; position: relative; min-width: 0; }
+
+.row-zero-line {
+  position: absolute;
+  left: var(--zero-position);
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: #6b503c;
+  z-index: 2;
+}
+
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 20px;
+  background: var(--bar-weak);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.bar.positive { left: var(--zero-position); width: var(--bar-width); border-radius: 0 2px 2px 0; }
+.bar.negative { right: calc(100% - var(--zero-position)); width: var(--bar-width); border-radius: 2px 0 0 2px; }
+
+.bar-row.is-strong .bar { background: var(--bar-strong); }
+.bar-row.is-strong .bar-label { font-weight: 600; }
+.bar-row.is-strong .bar-value { color: var(--orange-800); font-weight: 600; }
+
+.bar-value {
+  position: absolute;
+  top: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.positive-value { left: calc(var(--zero-position) + var(--bar-width) + 7px); }
+.negative-value { right: calc((100% - var(--zero-position)) + var(--bar-width) + 7px); }
+
+/* Long bars carry their value inside, so it never runs off the chart. */
+.bar-row .bar-value.value-inside { color: var(--orange-800); }
+.bar-row.is-strong .bar-value.value-inside { color: #ffffff; }
+.positive-value.value-inside { left: auto; right: calc(100% - var(--zero-position) - var(--bar-width) + 7px); }
+.negative-value.value-inside { right: auto; left: calc(var(--zero-position) - var(--bar-width) + 7px); }
+
+/* Dashed guides at the strong-correlation thresholds */
+.threshold-guides {
+  position: absolute;
+  left: var(--label-col);
+  width: var(--track-col);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--orange-500);
+  opacity: 0.6;
+}
+
+.chart-axis-row { margin-top: 2px; }
+
+.tick-track {
+  position: relative;
+  height: 28px;
+  border-top: 1px solid #6b503c;
+}
+
+.chart-tick {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+}
+
+.chart-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 1px;
+  height: 4px;
+  background: #6b503c;
+}
+
+.axis-label {
+  text-align: center;
+  margin-top: 1px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+
+.swatch {
+  width: 22px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--bar-weak);
+  flex: 0 0 auto;
+}
+.swatch.strong { background: var(--bar-strong); }
+.swatch.guide-swatch {
+  background: none;
+  border-left: 1px dashed var(--orange-500);
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+}
+
+/* ---------- Feature table ---------- */
+
+.table-card { display: flex; flex-direction: column; }
+
+.table-scroll {
+  overflow: auto;
+  max-height: 760px;
+  flex: 1 1 auto;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+#feature-table col.col-feature { width: 162px; }
+#feature-table col.col-annotation { width: auto; }
+#feature-table col.col-mz { width: 96px; }
+#feature-table col.col-rt { width: 74px; }
+#feature-table col.col-intensity { width: 110px; }
+#feature-table col.col-coefficient { width: 116px; }
+#feature-table col.col-explore { width: 78px; }
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tint-deep);
+  color: var(--orange-800);
+  border-bottom: 1px solid var(--line-firm);
+  text-align: left;
+  padding: 9px 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#feature-table th:nth-child(n+3):nth-child(-n+6),
+#feature-table td:nth-child(n+3):nth-child(-n+6) { text-align: right; }
+
+#feature-table th:not(:nth-child(2)),
+#feature-table td:not(:nth-child(2)) { white-space: nowrap; }
+
+#feature-table th:nth-child(2),
+#feature-table td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.sort-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-button .arrow { font-size: 11px; color: var(--orange-600); }
+
+tbody td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #f7ece1;
+  vertical-align: middle;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+tbody td:nth-child(2) { font-family: var(--sans); font-size: 13.5px; }
+
+tbody tr:hover { background: var(--tint); }
+tbody tr.is-strong { background: #fff8f1; }
+tbody tr.is-strong:hover { background: var(--tint); }
+
+.feature-name { font-weight: 500; }
+.annotation-cell .adduct { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.muted { color: var(--ink-faint); }
+
+.coef-cell { white-space: nowrap; }
+
+.coef {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+tr.is-strong .coef {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 7px;
+  border-radius: 999px;
+  background: #fbe3cc;
+  border: 1px solid var(--orange-300);
+  color: var(--orange-800);
+  font-weight: 600;
+  cursor: help;
+}
+
+tr.is-strong .coef::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bar-strong);
+  flex: 0 0 auto;
+}
+
+.explore-links { white-space: nowrap; font-family: var(--sans); font-size: 13.5px; }
+.explore-links a { text-decoration: none; font-weight: 500; }
+.explore-links a:hover { text-decoration: underline; }
+.explore-links > * + * { margin-left: 10px; }
+.explore-links .muted { cursor: default; }
+
+.table-note {
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  background: #fffaf5;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* ---------- Info box ---------- */
+
+.info-box {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid var(--line-firm);
+  border-left: 3px solid var(--orange-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.info-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.info-box strong { font-weight: 600; }
+.info-box p { margin: 5px 0 0; color: var(--ink-soft); max-width: 78ch; }
+
+/* Developer-only identifier: intentionally invisible on the page. */
+.developer-id {
+  color: var(--page);
+  background: var(--page);
+  font-size: 1px;
+  line-height: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .association-grid { grid-template-columns: 1fr; }
+  .subpanel + .subpanel { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 1040px) {
+  .brand-expansion { display: none; }
+}
+
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { padding: 12px 16px; }
+  .page-shell { padding: 16px 14px 40px; }
+  .brand-name { font-size: 24px; }
+  .main-nav { gap: 18px; font-size: 14px; }
+  .feature-head { padding: 18px 18px 0; }
+  .stat-strip { margin: 0 -18px; }
+  .stat { padding: 12px 18px 14px; }
+  .stat-value { font-size: 17px; }
+  .chart-wrap { padding: 14px 6px 10px 6px; }
+  :root { --label-col: 44%; --track-col: 54%; }
+  .bar-label { font-size: 11.5px; padding-right: 8px; }
+  .bar-value { font-size: 11px; }
+  .chart-tick { font-size: 10px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../clusters.html">Clusters</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <strong>P60334_BNcluster06</strong>
+    </nav>
+
+    <section class="feature-head">
+      <p class="feature-kicker">Correlation cluster</p>
+      <h1>P60334_BNcluster06</h1>
+
+      <div class="feature-tags">
+        <span class="tag"><span class="tag-key">Protein</span> <span class="tag-value">Cdo1</span> <a class="accession" href="https://www.uniprot.org/uniprotkb/P60334/entry" target="_blank" rel="noopener noreferrer" title="Open P60334 in UniProt">P60334</a> <a class="internal-link" href="../Pro/UnCLAMP_P60334.html">[protein]</a></span>
+        <span class="tag metabolite"><span class="tag-key">Metabolite</span> <span class="tag-value">Hypotaurine</span></span>
+        <!-- When no feature in the cluster is annotated, this form keeps the row quiet:
+        <span class="tag metabolite is-empty"><span class="tag-key">Metabolite</span> <span class="tag-value">none</span></span> -->
+        <span class="tag"><span class="tag-key">Tissue</span> <span class="tag-value">Brown adipose tissue</span></span>
+      </div>
+
+      <dl class="stat-strip">
+        <div class="stat">
+          <dt class="stat-label">Mass features in cluster</dt>
+          <dd class="stat-value">4</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Annotated features</dt>
+          <dd class="stat-value">2<span class="of">of 4</span></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">Strong correlations</dt>
+          <dd class="stat-value">4<span class="of">of 4</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="panel associations-panel">
+      <div class="panel-title">
+        <h2>Mass features supporting this protein&#8211;metabolite correlation</h2>
+        <span class="panel-note">Coefficients above 0.257 or below −0.255 are strong correlations in this dataset.</span>
+      </div>
+
+      <div class="association-grid">
+        <section class="subpanel chart-card" aria-labelledby="chart-title">
+          <div class="subpanel-head">
+            <h3 id="chart-title">Feature coefficients</h3>
+            <span class="count">ranked by mean intensity</span>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-plot" data-axis-min="0.0" data-axis-max="3.0">
+              <div class="threshold-guides" aria-hidden="true">
+                <span class="guide" style="left: 8.5667%;"></span>
+              </div>
+              <div class="chart-rows">
+              <div class="bar-row is-strong" data-coef="1.32654" title="Strong correlation">
+                <div class="bar-label" title="MassFeature80_BN; mean intensity 1,008,094">MassFeature80_BN</div>
+                <div class="bar-track" style="--bar-width: 44.2180%; --zero-position: 0.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value">1.32654</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="1.96676" title="Strong correlation">
+                <div class="bar-label" title="MassFeature521_BN; mean intensity 112,331">MassFeature521_BN</div>
+                <div class="bar-track" style="--bar-width: 65.5587%; --zero-position: 0.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value">1.96676</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="2.26933" title="Strong correlation">
+                <div class="bar-label" title="MassFeature198_BN; mean intensity 86,172">MassFeature198_BN</div>
+                <div class="bar-track" style="--bar-width: 75.6443%; --zero-position: 0.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">2.26933</span>
+                </div>
+              </div>
+              <div class="bar-row is-strong" data-coef="2.3095" title="Strong correlation">
+                <div class="bar-label" title="MassFeature692_BN; mean intensity 37,105">MassFeature692_BN</div>
+                <div class="bar-track" style="--bar-width: 76.9833%; --zero-position: 0.0000%;">
+                  <span class="row-zero-line" aria-hidden="true"></span>
+                  <div class="bar positive"></div>
+                  <span class="bar-value positive-value value-inside">2.30950</span>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="chart-axis-row" aria-hidden="true">
+              <div></div>
+              <div class="tick-track">
+                <span class="chart-tick" style="left: 0.0000%;">0</span>
+                <span class="chart-tick" style="left: 33.3333%;">1</span>
+                <span class="chart-tick" style="left: 66.6667%;">2</span>
+                <span class="chart-tick" style="left: 100.0000%;">3</span>
+              </div>
+            </div>
+            <div class="axis-label-row">
+              <div></div>
+              <p class="axis-label">coefficient</p>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch strong" aria-hidden="true"></span> Strong correlation</span>
+            <span class="legend-item"><span class="swatch guide-swatch" aria-hidden="true"></span> Threshold (0.257)</span>
+          </div>
+        </section>
+
+        <section class="subpanel table-card" aria-labelledby="table-title">
+          <div class="subpanel-head">
+            <h3 id="table-title">All mass features <span class="count">(n = 4)</span></h3>
+          </div>
+          <div class="table-scroll" tabindex="0">
+            <table id="feature-table">
+              <colgroup>
+                <col class="col-feature">
+                <col class="col-annotation">
+                <col class="col-mz">
+                <col class="col-rt">
+                <col class="col-intensity">
+                <col class="col-coefficient">
+                <col class="col-explore">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th><button class="sort-button" data-sort="text">Mass feature <span class="arrow">&#8597;</span></button></th>
+                  <th>Annotation</th>
+                  <th><button class="sort-button" data-sort="number">m/z <span class="arrow">&#8597;</span></button></th>
+                  <th><button class="sort-button" data-sort="number">RT (min) <span class="arrow">&#8597;</span></button></th>
+                  <th aria-sort="descending"><button class="sort-button" data-sort="number" data-initial-sort="descending">Mean intensity <span class="arrow">&#8595;</span></button></th>
+                  <th><button class="sort-button" data-sort="number">Coefficient <span class="arrow">&#8597;</span></button></th>
+                  <th>Explore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-strong" data-coef="1.32654">
+                  <td data-sort-value="MassFeature80_BN"><span class="feature-name">MassFeature80_BN</span></td>
+                  <td class="annotation-cell">Hypotaurine <span class="adduct">[M-H]-</span></td>
+                  <td data-value="108.011579">108.011579</td>
+                  <td data-value="4.92">4.92</td>
+                  <td data-value="1008094">1,008,094</td>
+                  <td class="coef-cell" data-value="1.32654"><span class="coef" title="Strong correlation">1.32654</span></td>
+                  <td class="explore-links"><a href="../MF/UnCLAMP_MassFeature80_BN.html">[feature]</a></td>
+                </tr>
+                <tr class="is-strong" data-coef="1.96676">
+                  <td data-sort-value="MassFeature521_BN"><span class="feature-name">MassFeature521_BN</span></td>
+                  <td class="annotation-cell"><span class="muted">Not annotated</span></td>
+                  <td data-value="190.015058">190.015058</td>
+                  <td data-value="4.93">4.93</td>
+                  <td data-value="112331">112,331</td>
+                  <td class="coef-cell" data-value="1.96676"><span class="coef" title="Strong correlation">1.96676</span></td>
+                  <td class="explore-links"><a href="../MF/UnCLAMP_MassFeature521_BN.html">[feature]</a></td>
+                </tr>
+                <tr class="is-strong" data-coef="2.26933">
+                  <td data-sort-value="MassFeature198_BN"><span class="feature-name">MassFeature198_BN</span></td>
+                  <td class="annotation-cell"><span class="muted">Not annotated</span></td>
+                  <td data-value="255.009032">255.009032</td>
+                  <td data-value="4.94">4.94</td>
+                  <td data-value="86172">86,172</td>
+                  <td class="coef-cell" data-value="2.26933"><span class="coef" title="Strong correlation">2.26933</span></td>
+                  <td class="explore-links"><a href="../MF/UnCLAMP_MassFeature198_BN.html">[feature]</a></td>
+                </tr>
+                <tr class="is-strong" data-coef="2.3095">
+                  <td data-sort-value="MassFeature692_BN"><span class="feature-name">MassFeature692_BN</span></td>
+                  <td class="annotation-cell">Hypotaurine <span class="adduct">[M-H]-,34S</span></td>
+                  <td data-value="110.007424">110.007424</td>
+                  <td data-value="4.93">4.93</td>
+                  <td data-value="37105">37,105</td>
+                  <td class="coef-cell" data-value="2.3095"><span class="coef" title="Strong correlation">2.30950</span></td>
+                  <td class="explore-links"><a href="../MF/UnCLAMP_MassFeature692_BN.html">[feature]</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-note">Features are shown by mean intensity from high to low by default. Click a sortable column heading to reorder.</div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="info-box">
+      <div class="info-icon" aria-hidden="true">i</div>
+      <div>
+        <strong>Explore related information</strong>
+        <p>Use <em>[feature]</em> to inspect an individual mass-feature page, <em>[protein]</em> to view other metabolite associations for this protein, or click the UniProt accession to open the external UniProt record.</p>
+      </div>
+    </aside>
+
+    <!-- Developer-only identifier: intentionally visually hidden on the page. -->
+    <div class="developer-id" aria-hidden="true" data-cluster-id="P60334_BNcluster06">Cluster ID: P60334_BNcluster06</div>
+  </main>
+
+  <script>
+(() => {
+  /* Strong-correlation thresholds for this dataset. Change these two numbers
+     to retune highlighting; the chart guides are placed from the axis range
+     recorded on .chart-plot, so markup does not need to be regenerated. */
+  const POS_THRESHOLD = 0.257;
+  const NEG_THRESHOLD = -0.255;
+
+  const isStrong = (v) => v > POS_THRESHOLD || v < NEG_THRESHOLD;
+
+  document.querySelectorAll('.bar-row[data-coef]').forEach((row) => {
+    const strong = isStrong(Number(row.dataset.coef));
+    row.classList.toggle('is-strong', strong);
+    if (strong) row.title = 'Strong correlation';
+  });
+
+  document.querySelectorAll('#feature-table tbody tr[data-coef]').forEach((tr) => {
+    const strong = isStrong(Number(tr.dataset.coef));
+    tr.classList.toggle('is-strong', strong);
+    const coef = tr.querySelector('.coef');
+    if (coef) {
+      if (strong) {
+        coef.title = 'Strong correlation';
+        coef.setAttribute('aria-label', coef.textContent.trim() + ' — strong correlation');
+      } else {
+        coef.removeAttribute('title');
+        coef.removeAttribute('aria-label');
+      }
+    }
+  });
+
+  // Keep the dashed guides on the thresholds, dropping any that fall outside
+  // this page's axis.
+  const plot = document.querySelector('.chart-plot');
+  if (plot) {
+    const lo = Number(plot.dataset.axisMin ?? 0);
+    const hi = Number(plot.dataset.axisMax ?? 1);
+    const guides = plot.querySelectorAll('.threshold-guides .guide');
+    [NEG_THRESHOLD, POS_THRESHOLD]
+      .filter((t) => t >= lo && t <= hi)
+      .forEach((t, i) => {
+        if (guides[i]) guides[i].style.left = ((t - lo) / (hi - lo) * 100).toFixed(4) + '%';
+      });
+  }
+
+  // Column sorting.
+  const table = document.querySelector('#feature-table');
+  if (!table) return;
+
+  const tbody = table.querySelector('tbody');
+  const buttons = table.querySelectorAll('.sort-button');
+  // The generated table is initially sorted by mean intensity, high to low.
+  let state = { column: 4, ascending: false };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const th = button.closest('th');
+      const column = Array.from(th.parentElement.children).indexOf(th);
+      const type = button.dataset.sort;
+
+      const ascending = state.column === column ? !state.ascending : true;
+      state = { column, ascending };
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        const aCell = a.children[column];
+        const bCell = b.children[column];
+        const aValue = aCell.dataset.value ?? aCell.dataset.sortValue ?? aCell.textContent.trim();
+        const bValue = bCell.dataset.value ?? bCell.dataset.sortValue ?? bCell.textContent.trim();
+
+        let result;
+        if (type === 'number') {
+          result = Number(aValue) - Number(bValue);
+        } else {
+          result = aValue.localeCompare(bValue, undefined, { numeric: true, sensitivity: 'base' });
+        }
+        return ascending ? result : -result;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+      buttons.forEach((b) => {
+        b.closest('th').setAttribute('aria-sort', 'none');
+        const icon = b.querySelector('.arrow');
+        if (icon) icon.textContent = '\u2195';
+      });
+      th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+      const icon = button.querySelector('.arrow');
+      if (icon) icon.textContent = ascending ? '\u2191' : '\u2193';
+    });
+  });
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnCLAMP | metabolite–protein covariation resource</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ink: #15233b;
+  --ink-soft: #4d5b6e;
+  --page: #f2f5f8;
+  --surface: #ffffff;
+  --line: #d4dce5;
+  --mf: #1a5a96;          /* mass-feature pages */
+  --mf-tint: #e9f2fb;
+  --mf-line: #b9d3ec;
+  --pro: #13813d;         /* protein pages */
+  --pro-tint: #ebf7ee;
+  --pro-line: #b5dfc2;
+  --cl: #c4661a;          /* cluster pages */
+  --met: #852b8f;         /* metabolite pages */
+  --met-tint: #f8eefa;
+  --met-line: #dfbfe4;
+  --focus: #f0a500;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+a { color: var(--mf); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+/* header: same structure as the data pages */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner {
+  max-width: 1240px; margin: 0 auto; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand { text-decoration: none; color: var(--ink); display: block; min-width: 0; }
+.brand-name { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.05; }
+.brand-name b { color: var(--mf); font-weight: 700; }
+.brand-expansion { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+.main-nav { display: flex; gap: 26px; }
+.main-nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
+.main-nav a:hover { text-decoration: underline; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 30px 22px 48px; }
+.intro { max-width: 74ch; margin: 0 0 26px; }
+.intro h1 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.6px; margin: 0 0 10px; }
+.intro p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+.intro strong { color: var(--ink); font-weight: 600; }
+
+
+/* ===============================================================
+   Interactive covariation constellation (homepage hero)
+   Colors are shared with the links/legend below.
+   =============================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.94fr);
+  align-items: center;
+  column-gap: 20px;
+  margin-bottom: 26px;
+}
+.hero .intro { max-width: 74ch; margin: 0; }
+.network {
+  position: relative;
+  width: 100%;
+  max-width: 500px;             /* Keep the constellation compact. */
+  justify-self: end;
+  isolation: isolate;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 73% 26%, rgba(26,90,150,.035), transparent 44%),
+    radial-gradient(ellipse at 29% 75%, rgba(133,43,143,.025), transparent 52%);
+}
+.network-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.network-bg { pointer-events: none; }
+.network-bg .bg-link { stroke: #ccd6e2; stroke-width: 1.05; stroke-opacity: .34; fill: none; }
+.network-bg .bg-dot { fill: #d6dde8; fill-opacity: .72; stroke: #c4cfdd; stroke-width: .55; }
+.network-bg .bg-halo { fill: #e8eef5; fill-opacity: .58; filter: blur(2px); }
+.network-edge { fill: none; pointer-events: none; }
+.network-edge .link-base {
+  fill: none;
+  stroke: #a4b3c4;
+  stroke-width: 1.35;
+  stroke-opacity: .62;
+  transition: stroke .2s ease, stroke-opacity .2s ease;
+}
+.network-edge .link-flow {
+  fill: none;
+  stroke: #67cce8;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-opacity: .83;
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgba(35, 166, 222, .68));
+  animation: network-flow 5.1s linear infinite;
+  animation-delay: var(--flow-delay, 0s);
+}
+@keyframes network-flow { to { stroke-dashoffset: 0; } }
+.network-edge.is-related .link-base {
+  stroke: #607f9b;
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+.network-edge.physical .link-base {
+  stroke-dasharray: 3.5 3;
+  stroke: #628d74;
+}
+.network-link { cursor: pointer; outline: none; }
+.network-link .node-halo {
+  fill: var(--node-color);
+  opacity: .13;
+  filter: blur(4px);
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+.network-link .node-core {
+  fill: var(--node-color);
+  stroke: rgba(255,255,255,.98);
+  stroke-width: 1.7;
+  filter: drop-shadow(0 1px 2px rgba(21,35,59,.22));
+  transition: stroke-width .18s ease, filter .18s ease;
+  pointer-events: none;
+}
+.network-link .node-reflection { fill: white; opacity: .52; pointer-events: none; }
+.network-link .node-hit { fill: transparent; pointer-events: all; }
+.network-link:hover .node-halo,
+.network-link:focus-visible .node-halo,
+.network-link.is-related .node-halo { opacity: .33; }
+.network-link:hover .node-core,
+.network-link:focus-visible .node-core { stroke-width: 2.7; filter: drop-shadow(0 0 4px var(--node-color)); }
+.network-link:focus-visible .node-hit { stroke: var(--focus); stroke-width: 2; }
+.network-tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 5px 10px 6px;
+  max-width: min(235px, 88vw);
+  border: 1px solid var(--tooltip-color, var(--line));
+  border-radius: 7px;
+  background: rgba(255,255,255,.98);
+  color: var(--ink);
+  box-shadow: 0 4px 13px rgba(21,35,59,.13);
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  white-space: normal;
+  width: max-content;
+}
+.network-tooltip[hidden] { display: none; }
+.network-tooltip.below { transform: translate(-50%, 0); }
+.network-tooltip .node-name { display: block; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.network-tooltip .node-kind { display: block; font-size: 10px; line-height: 1.2; color: var(--ink-soft); margin-top: 2px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%);
+}
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; row-gap: 8px; }
+  .network { width: min(100%, 500px); justify-self: center; }
+}
+@media (max-width: 640px) {
+  .hero { margin-bottom: 20px; }
+  .network { max-width: 440px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-edge .link-flow { animation: none; stroke-opacity: 0; }
+  .network-link .node-halo, .network-link .node-core,
+  .network-edge .link-base { transition: none; }
+}
+
+.tools { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 22px; align-items: start; }
+.tool { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.tool > header { padding: 16px 20px 0; }
+.tool h2 { margin: 0; font-size: 21px; font-weight: 700; }
+.tool .lede { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; }
+.tool-body { padding: 18px 20px 20px; }
+.formula-tool { border-top: 5px solid var(--mf); }
+.protein-tool { border-top: 5px solid var(--pro); }
+
+/* element tiles */
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  border: 1.5px solid #9fb0c2; border-radius: 6px; background: #fbfcfd;
+  padding: 14px 8px 8px; overflow: hidden; cursor: text;
+}
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--cpk); }
+.tile.has-value { border-color: var(--mf); background: var(--mf-tint); }
+.tile-z { position: absolute; top: 9px; left: 8px; font-size: 11px; color: var(--ink-soft); }
+.tile-symbol { text-align: center; font-size: 30px; font-weight: 700; line-height: 1.05; margin-top: 4px; }
+.tile-mass { text-align: center; font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.tile input {
+  width: 100%; font: inherit; font-size: 20px; font-weight: 600; text-align: center;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+  border: 1px solid #b7c4d2; border-radius: 4px; padding: 4px 2px; background: #fff;
+}
+.tile input::placeholder { color: #b3bfcc; font-weight: 400; }
+.tile input:invalid { border-color: #c0392b; background: #fdf0ee; }
+
+.formula-line { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; margin-top: 18px; }
+.paste label, .controls label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+.paste input, .controls input, .controls select, .protein-input {
+  font: inherit; font-size: 15px; color: var(--ink);
+  border: 1px solid #aab8c7; border-radius: 6px; padding: 8px 10px; background: #fff; width: 100%;
+}
+.readout { text-align: right; min-width: 210px; }
+.readout .formula { font-size: 22px; font-weight: 600; min-height: 33px; }
+.readout .formula sub { font-size: 0.68em; }
+.readout .mass { font-size: 15px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.readout .mass b { color: var(--mf); font-size: 19px; font-weight: 700; }
+
+.controls { display: grid; grid-template-columns: 130px 1fr auto; gap: 14px; align-items: end; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.btn {
+  font: inherit; font-size: 15px; font-weight: 600; border-radius: 6px; padding: 9px 18px; cursor: pointer;
+  border: 1.5px solid var(--mf); background: var(--mf); color: #fff; white-space: nowrap;
+}
+.btn:hover { background: #134a7d; }
+.btn.secondary { background: #fff; color: var(--mf); }
+.btn.secondary:hover { background: var(--mf-tint); }
+.btn-row { display: flex; gap: 8px; }
+.form-msg { margin: 12px 0 0; font-size: 14px; color: #a2331f; min-height: 1em; }
+
+/* protein finder */
+.combo { position: relative; }
+.protein-input { font-size: 17px; padding: 11px 12px; }
+.protein-input:focus { border-color: var(--pro); }
+.suggestions {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20;
+  margin: 0; padding: 4px; list-style: none; background: #fff;
+  border: 1px solid var(--pro-line); border-radius: 8px; box-shadow: 0 8px 22px rgba(21, 35, 59, 0.14);
+  max-height: 360px; overflow-y: auto;
+}
+.suggestions li { padding: 7px 10px; border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+.suggestions li[aria-selected="true"], .suggestions li:hover { background: var(--pro-tint); }
+.s-gene { font-weight: 700; }
+.s-alt { font-size: 13px; color: var(--ink-soft); margin-left: 6px; }
+.s-acc { color: var(--pro); font-weight: 600; font-variant-numeric: tabular-nums; }
+.suggestions .empty { color: var(--ink-soft); cursor: default; }
+.suggestions .empty:hover { background: none; }
+.hint { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
+.examples { margin-top: 16px; font-size: 14px; color: var(--ink-soft); }
+.chip {
+  font: inherit; font-size: 14px; border: 1px solid var(--pro-line); background: var(--pro-tint); color: var(--pro);
+  border-radius: 999px; padding: 3px 11px; margin: 4px 4px 0 0; cursor: pointer;
+}
+.chip.mf { border-color: var(--mf-line); background: var(--mf-tint); color: var(--mf); }
+
+.map { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.map h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+.map ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.map li { padding-left: 14px; border-left: 4px solid var(--c); }
+.map b { color: var(--ink); }
+
+/* results */
+.results { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.results[hidden] { display: none; }
+.results > header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+.results h2 { margin: 0; font-size: 21px; }
+.results .summary { color: var(--ink-soft); font-size: 15px; }
+.results-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ion-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px 32px; max-width: 780px; }
+.ion-groups h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.results-grid > section { padding: 16px 18px 20px; min-width: 0; }
+.ion-table th, .ion-table td { padding-left: 6px; padding-right: 6px; }
+.results-grid > section + section { border-top: 1px solid var(--line); }
+.met-section { background: var(--met-tint); border-left: 5px solid var(--met); }
+.met-section[hidden] { display: none; }
+.met-section h3 { color: #5c1d63; font-size: 18px; margin-bottom: 2px; }
+.met-section .subnote { margin: 0 0 12px; }
+.met-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.met-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #fff;
+  border: 1px solid var(--met-line); border-radius: 8px; padding: 10px 14px; }
+.met-name { font-size: 17px; font-weight: 700; color: #5c1d63; overflow-wrap: anywhere; }
+a.met-name { text-underline-offset: 3px; }
+.met-evidence { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.tag-none { display: inline-block; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: #eef1f4;
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px; }
+.btn.met-btn { background: var(--met); border-color: var(--met); text-decoration: none; flex-shrink: 0; }
+.btn.met-btn:hover { background: #6c2174; }
+.met-item.met-nopage { background: #fbf8fc; }
+.results h3 { margin: 0 0 10px; font-size: 16px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--ink-soft); border-bottom: 1.5px solid var(--line); padding: 6px 8px; white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid #e6ebf0; vertical-align: top; }
+tbody tr:hover { background: #f6f9fc; }
+.num { text-align: right; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.mode-tag { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+.mode-neg { background: #e4ecf7; color: #214b82; }
+.mode-pos { background: #f7e9e1; color: #8a3f13; }
+.count-0 { color: #9aa6b3; }
+.matches td:first-child a { font-weight: 600; white-space: nowrap; }
+.annot { color: var(--ink-soft); font-size: 13px; }
+.annot-cell { overflow-wrap: anywhere; }
+.annot-cell .annot { white-space: nowrap; }
+.matches { table-layout: fixed; min-width: 960px; }
+.tissue-cell { white-space: nowrap; }
+.tissue-cell .mode-tag { margin-left: 6px; }
+.ppm-high { color: #b3261e; font-weight: 700; }
+.ppm-flag { font-size: 11px; font-weight: 600; margin-left: 4px; }
+.no-page { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.subhead { margin: 30px 0 4px; font-size: 16px; }
+.subnote { margin: 0 0 10px; font-size: 14px; color: var(--ink-soft); }
+.empty-state { padding: 18px; background: var(--page); border-radius: 8px; color: var(--ink-soft); }
+.table-note { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
+
+.site-footer { max-width: 1240px; margin: 0 auto; padding: 0 22px 34px; font-size: 13px; color: var(--ink-soft); }
+.load-error { background: #fdf0ee; border: 1px solid #e5b1a6; color: #7d2718; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }
+
+@media (max-width: 1040px) {
+  .brand-expansion { display: none; }
+}
+@media (max-width: 1000px) {
+  .tools { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 12px 36px; }
+  .intro h1 { font-size: 27px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formula-line { grid-template-columns: 1fr; }
+  .readout { text-align: left; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .controls .btn-row { grid-column: 1 / -1; }
+  .met-item { flex-direction: column; align-items: stretch; }
+  .btn.met-btn { text-align: center; }
+  .btn-row .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .results:not([hidden]) { animation: reveal 0.25s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="UnCLAMP home">
+        <span class="brand-name">Un<b>CLAMP</b></span>
+        <span class="brand-expansion">Untargeted Covariation-based Learning of Associations between Metabolites and Proteins</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="load-error" class="load-error" hidden>
+      The search data could not be loaded. Run <b>build_home_data.py</b> to create
+      <b>static/home_data.js</b>, then reload this page.
+    </div>
+
+    <div class="hero">
+      <section class="intro">
+        <h1>Find the proteins that covary with a metabolite</h1>
+        <p id="intro-text">Search mass features by chemical formula, or go straight to a protein.
+          Data cover brown adipose tissue and liver, measured in negative and positive electrospray ionization.</p>
+      </section>
+
+      <!-- The nodes, arcs and hover-only labels are drawn below by JavaScript.
+           This feature does not depend on static/home_data.js. -->
+      <section class="network" id="covariation-network" aria-labelledby="network-heading">
+        <h2 id="network-heading" class="visually-hidden">Explore example metabolite–protein associations</h2>
+        <svg id="network-svg" class="network-svg" viewBox="0 0 500 310"
+             role="group" aria-label="Interactive network. Tab to a node or hover to reveal its label. Click to open its page."></svg>
+        <div class="network-tooltip" id="network-tooltip" role="tooltip" hidden>
+          <span class="node-name"></span><span class="node-kind"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="tools">
+      <!-- ============ formula search ============ -->
+      <section class="tool formula-tool" aria-labelledby="formula-title">
+        <header>
+          <h2 id="formula-title">Search by chemical formula</h2>
+          <p class="lede">Enter the number of atoms of each element. We calculate the expected ions and find mass features that match.</p>
+        </header>
+        <div class="tool-body">
+          <div class="tiles" id="tiles"></div>
+
+          <div class="formula-line">
+            <div class="paste">
+              <label for="formula-text">Or type a formula</label>
+              <input id="formula-text" type="text" placeholder="e.g. C9H17NO5" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="readout" aria-live="polite">
+              <div class="formula" id="formula-display"></div>
+              <div class="mass" id="mass-display">Neutral monoisotopic mass will appear here</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div>
+              <label for="ppm">Tolerance (ppm)</label>
+              <input id="ppm" type="number" min="0.1" max="100" step="0.5" value="10">
+            </div>
+            <div>
+              <label for="tissue">Tissue</label>
+              <select id="tissue">
+                <option value="all">All tissues</option>
+                <option value="B">Brown adipose tissue</option>
+                <option value="L">Liver</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="btn" id="search-btn" type="button">Find matching features</button>
+              <button class="btn secondary" id="clear-btn" type="button">Clear</button>
+            </div>
+          </div>
+          <p class="form-msg" id="form-msg" role="alert"></p>
+          <div class="examples">Examples:
+            <button class="chip mf" type="button" data-formula="C7H12N2O4">Acetyl-glutamine C7H12N2O4</button>
+            <button class="chip mf" type="button" data-formula="C13H23NO6">C6:0 dicarboxy-carnitine C13H23NO6</button>
+            <button class="chip mf" type="button" data-formula="C2H7NO2S">Hypotaurine C2H7NO2S</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ protein finder ============ -->
+      <section class="tool protein-tool" aria-labelledby="protein-title">
+        <header>
+          <h2 id="protein-title">Go to a protein</h2>
+          <p class="lede">Search by gene name, alternative gene name, or UniProt accession.</p>
+        </header>
+        <div class="tool-body">
+          <div class="combo">
+            <input id="protein-input" class="protein-input" type="search" placeholder="e.g. Slc5a6" aria-label="Protein"
+                   autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
+                   aria-expanded="false" aria-controls="protein-list">
+            <ul id="protein-list" class="suggestions" role="listbox" hidden></ul>
+          </div>
+          <p class="hint" id="protein-hint">Choose a protein from the list to open its page.</p>
+          <div class="examples">Try:
+            <button class="chip" type="button" data-protein="Nat8f1">Nat8f1</button>
+            <button class="chip" type="button" data-protein="F6Z9B9">F6Z9B9 (Ces2h)</button>
+            <button class="chip" type="button" data-protein="Cdo1">Cdo1</button>
+            <button class="chip" type="button" data-protein="Slc5a6">Slc5a6</button>
+          </div>
+
+          <div class="map">
+            <h3>How the pages connect</h3>
+            <ul>
+              <li style="--c: var(--mf)"><b>Mass feature pages</b> list the proteins whose abundance covaries with that feature.</li>
+              <li style="--c: var(--pro)"><b>Protein pages</b> list the metabolite correlation clusters linked to that protein.</li>
+              <li style="--c: var(--cl)"><b>Cluster pages</b> show the mass features that support one protein–metabolite correlation.</li>
+              <li style="--c: var(--met)"><b>Metabolite pages</b> list every correlation cluster that contains an annotated metabolite.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ results ============ -->
+    <section class="results" id="results" hidden aria-live="polite" aria-labelledby="results-title">
+      <header>
+        <h2 id="results-title">Matches</h2>
+        <div class="summary" id="results-summary"></div>
+      </header>
+      <div class="results-grid">
+        <section class="met-section" id="met-section" hidden aria-labelledby="met-title">
+          <h3 id="met-title">Are you looking for one of these metabolites?</h3>
+          <p class="subnote">These annotated metabolites have features that match your formula as the same ion they were annotated with.
+            Open a metabolite page to see its covaried proteins, or scroll down for all calculated ions and matched features.</p>
+          <ul class="met-list" id="met-list"></ul>
+        </section>
+        <section>
+          <h3>Calculated ions</h3>
+          <div class="ion-groups" id="ion-groups"></div>
+          <p class="table-note">Isotope ions are shown only when the formula contains that element.</p>
+        </section>
+        <section>
+          <h3>Matched mass features</h3>
+          <div id="match-area"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Please cite: Zhang et al. bioRxiv. (2026)
+    <span id="built-note"></span>
+  </footer>
+
+  <script src="static/home_data.js"></script>
+  <script>
+(() => {
+  "use strict";
+  const DATA = window.UNCLAMP_DATA;
+
+  /* ---------- exact masses (NIST relative atomic masses) ---------- */
+  const ELEMENTS = [
+    { sym: "C", z: 6,  mass: 12.0,            cpk: "#3b4148" },
+    { sym: "H", z: 1,  mass: 1.00782503223,   cpk: "#e3e7ec" },
+    { sym: "N", z: 7,  mass: 14.00307400443,  cpk: "#2f5fd0" },
+    { sym: "O", z: 8,  mass: 15.99491461957,  cpk: "#d8322b" },
+    { sym: "P", z: 15, mass: 30.97376199842,  cpk: "#ef8a17" },
+    { sym: "S", z: 16, mass: 31.9720711744,   cpk: "#e8c31b" },
+  ];
+  const MASS = Object.fromEntries(ELEMENTS.map(e => [e.sym, e.mass]));
+  const ELECTRON = 0.000548579909;
+  const CL35 = 34.968852682, NA23 = 22.9897692820;
+  const D13C = 13.00335483507 - 12.0;
+  const D15N = 15.00010889888 - 14.00307400443;
+  const D18O = 17.99915961286 - 15.99491461957;
+  const D34S = 33.967867004 - 31.9720711744;
+  const PROTON = MASS.H - ELECTRON;
+
+  const TISSUE = { B: "Brown adipose tissue", L: "Liver" };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt5 = v => v.toFixed(5);
+  const fmtInt = v => Math.round(v).toLocaleString("en-US");
+
+  if (!DATA) { $("load-error").hidden = false; }
+
+  /* ---------- intro counts ---------- */
+  if (DATA) {
+    const c = DATA.counts;
+    $("intro-text").innerHTML =
+      `Search <strong>${fmtInt(c.features)}</strong> metabolite mass features by chemical formula` +
+      (c.linked_features && c.linked_features < c.features ? ` (${fmtInt(c.linked_features)} with protein predictors)` : "") +
+      `, or go straight to one of ` +
+      `<strong>${fmtInt(c.proteins)}</strong> proteins that predict metabolite abundance. ` +
+      (c.clusters ? `They are linked through <strong>${fmtInt(c.clusters)}</strong> correlation clusters. ` : "") +
+      `Proteomics and metabolomics data from brown adipose tissue and liver of 163 Diversity Outbred mice. Metabolites measured in negative and positive electrospray ionization (ESI).`;
+    $("built-note").textContent = `Search data built ${DATA.built}.`;
+  }
+
+  /* =================== FORMULA SEARCH =================== */
+  const tilesEl = $("tiles");
+  ELEMENTS.forEach(e => {
+    const lab = document.createElement("label");
+    lab.className = "tile";
+    lab.style.setProperty("--cpk", e.cpk);
+    lab.innerHTML =
+      `<span class="tile-z">${e.z}</span>` +
+      `<span class="tile-symbol">${e.sym}</span>` +
+      `<span class="tile-mass">${e.mass.toFixed(5)}</span>` +
+      `<input type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="0" ` +
+      `id="n-${e.sym}" aria-label="Number of ${e.sym} atoms">`;
+    tilesEl.appendChild(lab);
+  });
+  const countInputs = ELEMENTS.map(e => $("n-" + e.sym));
+
+  function readCounts() {
+    const counts = {};
+    let ok = true;
+    ELEMENTS.forEach((e, i) => {
+      const raw = countInputs[i].value.trim();
+      const n = raw === "" ? 0 : Number(raw);
+      if (!Number.isInteger(n) || n < 0 || n > 999) ok = false;
+      counts[e.sym] = Number.isInteger(n) && n > 0 ? n : 0;
+      countInputs[i].closest(".tile").classList.toggle("has-value", counts[e.sym] > 0);
+    });
+    return ok ? counts : null;
+  }
+  const formulaString = c => ELEMENTS.map(e => c[e.sym] ? e.sym + (c[e.sym] > 1 ? c[e.sym] : "") : "").join("");
+  const formulaHtml = c => ELEMENTS.map(e => c[e.sym] ? e.sym + (c[e.sym] > 1 ? `<sub>${c[e.sym]}</sub>` : "") : "").join("");
+  const neutralMass = c => ELEMENTS.reduce((m, e) => m + c[e.sym] * e.mass, 0);
+  const isEmpty = c => ELEMENTS.every(e => !c[e.sym]);
+
+  function updateReadout() {
+    const c = readCounts();
+    if (!c) { $("formula-display").textContent = ""; $("mass-display").textContent = "Use whole numbers from 0 to 999."; return null; }
+    if (isEmpty(c)) { $("formula-display").textContent = ""; $("mass-display").textContent = "Neutral monoisotopic mass will appear here"; return c; }
+    $("formula-display").innerHTML = formulaHtml(c);
+    $("mass-display").innerHTML = `Neutral mass <b>${fmt5(neutralMass(c))}</b> Da`;
+    return c;
+  }
+
+  function parseFormula(text) {
+    const t = text.replace(/\s+/g, "");
+    if (!t) return { counts: null };
+    if (!/^([A-Z][a-z]?\d*)+$/.test(t)) return { error: "Write the formula as element symbols followed by numbers, for example C9H17NO5." };
+    const counts = { C: 0, H: 0, N: 0, O: 0, P: 0, S: 0 };
+    for (const [, sym, num] of t.matchAll(/([A-Z][a-z]?)(\d*)/g)) {
+      if (!(sym in counts)) return { error: `${sym} is not supported. Use only C, H, N, O, P and S.` };
+      counts[sym] += num === "" ? 1 : Number(num);
+    }
+    return { counts };
+  }
+
+  $("formula-text").addEventListener("input", () => {
+    const { counts, error } = parseFormula($("formula-text").value);
+    $("form-msg").textContent = error || "";
+    if (counts) ELEMENTS.forEach((e, i) => { countInputs[i].value = counts[e.sym] || ""; });
+    updateReadout();
+  });
+  $("formula-text").addEventListener("keydown", ev => { if (ev.key === "Enter") runSearch(); });
+  countInputs.forEach(inp => {
+    inp.addEventListener("input", () => {
+      $("form-msg").textContent = "";
+      const c = updateReadout();
+      if (c) $("formula-text").value = formulaString(c);
+    });
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") runSearch(); });
+  });
+
+  function ionsFor(c) {
+    const M = neutralMass(c), out = [];
+    const iso = (base, label, mz) => {
+      if (c.C >= 1) out.push({ ion: `${label},13C`, mode: base, mz: mz + D13C });
+      if (c.C >= 2) out.push({ ion: `${label},13C2`, mode: base, mz: mz + 2 * D13C });
+      if (c.N >= 1) out.push({ ion: `${label},15N`, mode: base, mz: mz + D15N });
+      if (c.O >= 1) out.push({ ion: `${label},18O`, mode: base, mz: mz + D18O });
+      if (c.S >= 1) out.push({ ion: `${label},34S`, mode: base, mz: mz + D34S });
+    };
+    // positive mode
+    const mh = M + PROTON;
+    out.push({ ion: "[M+H]+", mode: "P", mz: mh });
+    iso("P", "[M+H]+", mh);
+    out.push({ ion: "[M+Na]+", mode: "P", mz: M + NA23 - ELECTRON });
+    // negative mode
+    if (c.H >= 1) {
+      const mmh = M - PROTON;
+      out.push({ ion: "[M-H]-", mode: "N", mz: mmh });
+      iso("N", "[M-H]-", mmh);
+    }
+    out.push({ ion: "[M+Cl]-", mode: "N", mz: M + CL35 + ELECTRON });
+    return out.filter(x => x.mz > 0);
+  }
+
+  // features grouped by ion mode, sorted by m/z for fast range lookup
+  const byMode = { N: [], P: [] };
+  if (DATA) {
+    DATA.features.forEach(f => {
+      const code = f[0].slice(f[0].lastIndexOf("_") + 1);
+      const mode = code[1];
+      if (byMode[mode]) byMode[mode].push({ key: f[0], mz: f[1], rt: f[2], inten: f[3], annot: f[4], page: f[5] !== 0, code });
+    });
+    byMode.N.sort((a, b) => a.mz - b.mz);
+    byMode.P.sort((a, b) => a.mz - b.mz);
+  }
+  function lowerBound(arr, v) {
+    let lo = 0, hi = arr.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid].mz < v) lo = mid + 1; else hi = mid; }
+    return lo;
+  }
+  function findMatches(ion, ppm, tissue) {
+    const tol = ion.mz * ppm / 1e6, arr = byMode[ion.mode], res = [];
+    for (let i = lowerBound(arr, ion.mz - tol); i < arr.length && arr[i].mz <= ion.mz + tol; i++) {
+      const f = arr[i];
+      if (tissue !== "all" && f.code[0] !== tissue) continue;
+      res.push({ ...f, ion: ion.ion, theo: ion.mz, err: (f.mz - ion.mz) / ion.mz * 1e6 });
+    }
+    return res;
+  }
+
+  /* ---------- annotated metabolites ---------- */
+  const normName = s => s.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+  const normIon = s => s.replace(/\s+/g, "").toLowerCase();
+  const metPage = new Map((DATA && DATA.metabolites ? DATA.metabolites : []).map(([n, f]) => [normName(n), { name: n, file: f }]));
+  const SHORT = { B: "BAT", L: "Liver" };
+
+  function metaboliteCandidates(matches) {
+    const out = new Map();
+    matches.forEach(f => {
+      if (!f.annot) return;
+      const m = f.annot.match(/^(.*?)\{(.*)\}\s*$/);
+      const name = (m ? m[1] : f.annot).trim(), adduct = m ? m[2].trim() : "";
+      if (!name) return;
+      if (adduct && normIon(adduct) !== normIon(f.ion)) return;   // annotated as a different ion -> not this formula
+      const key = normName(name);
+      const page = metPage.get(key);
+      if (!out.has(key)) out.set(key, { name: page ? page.name : name, file: page ? page.file : null, feats: [] });
+      out.get(key).feats.push(f);
+    });
+    return [...out.values()].sort((a, b) =>
+      (b.file ? 1 : 0) - (a.file ? 1 : 0) || b.feats.length - a.feats.length ||
+      Math.min(...a.feats.map(f => Math.abs(f.err))) - Math.min(...b.feats.map(f => Math.abs(f.err))));
+  }
+
+  function renderMetabolites(cands) {
+    $("met-section").hidden = !cands.length;
+    if (!cands.length) { $("met-list").innerHTML = ""; return; }
+    $("met-list").innerHTML = cands.map(c => {
+      const feats = [...c.feats].sort((a, b) => Math.abs(a.err) - Math.abs(b.err));
+      const shown = feats.slice(0, 4).map(f =>
+        `${esc(f.ion)} in ${SHORT[f.code[0]] || f.code[0]} ${f.code[1] === "N" ? "ESI−" : "ESI+"} ` +
+        `(${(f.err >= 0 ? "+" : "−") + Math.abs(f.err).toFixed(1)} ppm)`).join("; ");
+      const more = feats.length > 4 ? `; and ${feats.length - 4} more` : "";
+      const evidence = `Matched by ${feats.length} feature${feats.length === 1 ? "" : "s"}: ${shown}${more}`;
+      const href = c.file ? `S/${encodeURIComponent(c.file)}` : "";
+      return c.file
+        ? `<li class="met-item"><div><a class="met-name" href="${href}">${esc(c.name)}</a>` +
+          `<div class="met-evidence">${evidence}</div></div>` +
+          `<a class="btn met-btn" href="${href}">Open metabolite page</a></li>`
+        : `<li class="met-item met-nopage"><div><span class="met-name">${esc(c.name)}</span>` +
+          `<span class="tag-none">No protein predictors</span>` +
+          `<div class="met-evidence">${evidence}</div></div></li>`;
+    }).join("");
+  }
+
+  function annotHtml(a) {
+    if (!a) return `<span class="annot">Not annotated</span>`;
+    const m = a.match(/^(.*?)\{(.*)\}\s*$/);
+    return m ? `${esc(m[1])} <span class="annot">${esc(m[2])}</span>` : esc(a);
+  }
+  const modeTag = m => m === "N" ? `<span class="mode-tag mode-neg">ESI−</span>` : `<span class="mode-tag mode-pos">ESI+</span>`;
+
+  const HIGH_PPM = 15;   // errors above this are shown in red
+  function ppmCell(err) {
+    const high = Math.abs(err) > HIGH_PPM;
+    return `<td class="num${high ? " ppm-high" : ""}"${high ? ` title="Larger than ±${HIGH_PPM} ppm"` : ""}>` +
+           `${(err >= 0 ? "+" : "−") + Math.abs(err).toFixed(2)}</td>`;
+  }
+  function matchTable(rows, linked) {
+    return `<div class="table-wrap"><table class="matches">` +
+      `<colgroup><col style="width:190px"><col style="width:125px"><col style="width:215px"><col style="width:115px">` +
+      `<col style="width:80px"><col style="width:80px"><col style="width:120px"><col></colgroup><thead><tr>` +
+      `<th>Mass feature</th><th>Ion</th><th>Tissue</th><th class="num">Observed m/z</th>` +
+      `<th class="num">Δ ppm</th><th class="num">RT (min)</th><th class="num">Mean intensity</th><th>Current annotation</th>` +
+      `</tr></thead><tbody>` +
+      rows.map(f =>
+        `<tr><td>${linked ? `<a href="MF/UnCLAMP_${encodeURIComponent(f.key)}.html">${esc(f.key)}</a>`
+                          : `<span class="no-page">${esc(f.key)}</span>`}</td>` +
+        `<td class="nowrap">${esc(f.ion)}</td><td class="tissue-cell">${esc(TISSUE[f.code[0]] || f.code)}${modeTag(f.code[1])}</td>` +
+        `<td class="num">${f.mz.toFixed(6)}</td>` +
+        ppmCell(f.err) +
+        `<td class="num">${f.rt.toFixed(2)}</td><td class="num">${fmtInt(f.inten)}</td>` +
+        `<td class="annot-cell">${annotHtml(f.annot)}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }
+
+  function runSearch() {
+    if (!DATA) return;
+    const c = updateReadout();
+    const ppm = Number($("ppm").value);
+    if (!c) { $("form-msg").textContent = "Atom counts must be whole numbers from 0 to 999."; return; }
+    if (isEmpty(c)) { $("form-msg").textContent = "Enter at least one atom, or type a formula such as C9H17NO5."; return; }
+    if (!(ppm > 0 && ppm <= 100)) { $("form-msg").textContent = "Set a tolerance between 0.1 and 100 ppm."; return; }
+    $("form-msg").textContent = "";
+    const tissue = $("tissue").value;
+    const ions = ionsFor(c);
+    let all = [];
+    const rowsByMode = { P: "", N: "" };
+    ions.forEach(ion => {
+      const m = findMatches(ion, ppm, tissue);
+      all = all.concat(m);
+      rowsByMode[ion.mode] += `<tr><td>${esc(ion.ion)}</td><td class="num">${fmt5(ion.mz)}</td>` +
+             `<td class="num ${m.length ? "" : "count-0"}">${m.length}</td></tr>`;
+    });
+    const ionTable = (title, mode, rows) =>
+      `<div><h4>${title} ${modeTag(mode)}</h4><div class="table-wrap"><table class="ion-table">` +
+      `<thead><tr><th>Ion</th><th class="num">m/z</th><th class="num">Matches</th></tr></thead>` +
+      `<tbody>${rows}</tbody></table></div></div>`;
+    $("ion-groups").innerHTML = ionTable("Positive mode", "P", rowsByMode.P) + ionTable("Negative mode", "N", rowsByMode.N);
+    all.sort((a, b) => Math.abs(a.err) - Math.abs(b.err));
+
+    renderMetabolites(metaboliteCandidates(all));
+    const linked = all.filter(f => f.page), unlinked = all.filter(f => !f.page);
+    const tissueText = { all: "brown adipose tissue and liver", B: "brown adipose tissue", L: "liver" }[tissue];
+    $("results-title").innerHTML = `Matches for ${formulaHtml(c)}`;
+    $("results-summary").textContent =
+      `${all.length} matching feature${all.length === 1 ? "" : "s"} within ±${ppm} ppm in ${tissueText}` +
+      (unlinked.length ? `, ${linked.length} with protein predictors` : "");
+
+    if (!all.length) {
+      $("match-area").innerHTML = `<div class="empty-state">No mass features within ±${ppm} ppm of these ions. ` +
+        `Check the formula, or try a wider tolerance such as 20 ppm.</div>`;
+    } else {
+      const note = `<p class="table-note">Sorted by mass error. Δ ppm = (observed − calculated) / calculated × 10⁶. ` +
+                   `Errors larger than ±${HIGH_PPM} ppm are shown in red.</p>`;
+      $("match-area").innerHTML =
+        (linked.length ? matchTable(linked, true)
+                       : `<div class="empty-state">None of the matching features has protein predictors.</div>`) +
+        (unlinked.length
+          ? `<h3 class="subhead">Matches without protein predictors (${unlinked.length})</h3>` +
+            `<p class="subnote">These features match the formula but have no covaried proteins, so they have no feature page.</p>` +
+            matchTable(unlinked, false)
+          : "") + note;
+    }
+    $("results").hidden = false;
+    history.replaceState(null, "", `?formula=${formulaString(c)}&ppm=${ppm}&tissue=${tissue}`);
+    $("results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  $("search-btn").addEventListener("click", runSearch);
+  $("clear-btn").addEventListener("click", () => {
+    countInputs.forEach(i => { i.value = ""; });
+    $("formula-text").value = ""; $("form-msg").textContent = "";
+    updateReadout(); $("results").hidden = true;
+    history.replaceState(null, "", location.pathname);
+  });
+  document.querySelectorAll("[data-formula]").forEach(b => b.addEventListener("click", () => {
+    $("formula-text").value = b.dataset.formula;
+    $("formula-text").dispatchEvent(new Event("input"));
+    runSearch();
+  }));
+
+  /* =================== PROTEIN FINDER =================== */
+  const proteins = DATA ? DATA.proteins.map(([acc, gene, alt]) => ({
+    acc, gene, alt, accL: acc.toLowerCase(), geneL: gene.toLowerCase(),
+    altL: alt ? alt.toLowerCase().split(" ") : [] })) : [];
+  const input = $("protein-input"), list = $("protein-list");
+  let current = [], active = -1;
+
+  function score(p, q) {
+    if (p.geneL === q || p.accL === q) return 0;
+    if (p.geneL.startsWith(q)) return 1;
+    if (p.accL.startsWith(q)) return 2;
+    if (p.altL.some(a => a === q)) return 3;
+    if (p.altL.some(a => a.startsWith(q))) return 4;
+    if (p.geneL.includes(q) || p.accL.includes(q)) return 5;
+    return -1;
+  }
+  function suggest() {
+    const raw = input.value.trim(), q = raw.toLowerCase();
+    if (!q) { closeList(); return; }
+    current = proteins.map(p => [score(p, q), p]).filter(x => x[0] >= 0)
+      .sort((a, b) => a[0] - b[0] || (a[1].gene || a[1].acc).localeCompare(b[1].gene || b[1].acc))
+      .slice(0, 12).map(x => x[1]);
+    active = current.length ? 0 : -1;
+    render(raw);
+  }
+  function render(q) {
+    if (!current.length) {
+      list.innerHTML = `<li class="empty" role="option" aria-disabled="true">No protein page matches “${esc(q)}”. ` +
+        `Check the spelling, or try the gene name or UniProt accession.</li>`;
+    } else {
+      list.innerHTML = current.map((p, i) =>
+        `<li id="opt-${i}" role="option" aria-selected="${i === active}" data-i="${i}">` +
+        `<span><span class="s-gene">${esc(p.gene || p.acc)}</span>` +
+        (p.alt ? `<span class="s-alt">also ${esc(p.alt.split(" ").slice(0, 3).join(", "))}</span>` : "") +
+        (p.gene ? "" : `<span class="s-alt">no gene name</span>`) +
+        `</span><span class="s-acc">${esc(p.acc)}</span></li>`).join("");
+    }
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    input.setAttribute("aria-activedescendant", active >= 0 ? `opt-${active}` : "");
+  }
+  function closeList() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+  function go(p) { location.href = `Pro/UnCLAMP_${encodeURIComponent(p.acc)}.html`; }
+
+  input.addEventListener("input", suggest);
+  input.addEventListener("focus", () => { if (input.value.trim()) suggest(); });
+  input.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowDown" && current.length) { ev.preventDefault(); active = (active + 1) % current.length; render(input.value.trim()); list.children[active].scrollIntoView({ block: "nearest" }); }
+    else if (ev.key === "ArrowUp" && current.length) { ev.preventDefault(); active = (active - 1 + current.length) % current.length; render(input.value.trim()); list.children[active].scrollIntoView({ block: "nearest" }); }
+    else if (ev.key === "Enter") { ev.preventDefault(); if (active >= 0 && current[active]) go(current[active]); }
+    else if (ev.key === "Escape") closeList();
+  });
+  list.addEventListener("mousedown", ev => {
+    const li = ev.target.closest("li[data-i]");
+    if (li) { ev.preventDefault(); go(current[Number(li.dataset.i)]); }
+  });
+  input.addEventListener("blur", () => setTimeout(closeList, 120));
+  document.querySelectorAll("[data-protein]").forEach(b => b.addEventListener("click", () => {
+    input.value = b.dataset.protein; input.focus(); suggest();
+  }));
+  if (DATA) $("protein-hint").textContent = `${fmtInt(proteins.length)} proteins. Proteins not included in the list were either not detected or were not found to predict metabolite abundance. Choose one from the list to open its page.`;
+
+  /* ---------- restore a search from the address bar (shareable links) ---------- */
+  const params = new URLSearchParams(location.search);
+  if (DATA && params.get("formula")) {
+    $("formula-text").value = params.get("formula");
+    if (params.get("ppm")) $("ppm").value = params.get("ppm");
+    if (["all", "B", "L"].includes(params.get("tissue"))) $("tissue").value = params.get("tissue");
+    $("formula-text").dispatchEvent(new Event("input"));
+    runSearch();
+  }
+})();
+  </script>
+
+<script>
+/* ================================================================
+   Interactive homepage network. Completely independent of search.
+   Edit this NODES list to change names/positions/target links.
+
+   Paths are relative to index.html (Pro/, Cl/, MF/, S/).
+   Pro/Cl/MF links follow the existing UnCLAMP naming convention.
+   Verify the metabolite filenames and inferred Nat8f1 cluster
+   filenames against the files in your final website export.
+   ================================================================ */
+(() => {
+  "use strict";
+  const root = document.getElementById("covariation-network");
+  const svg = document.getElementById("network-svg");
+  const tooltip = document.getElementById("network-tooltip");
+  if (!root || !svg || !tooltip) return;
+
+  const NODES = [
+    // Hypotaurine subnetwork arranged as a skewed quadrilateral.
+    { id: "hypotaurine", label: "Hypotaurine", type: "metabolite", x: 92, y: 77, hub: true,
+      href: "S/UnCLAMP_Hypotaurine.html" },
+    { id: "cdo1", label: "Cdo1", type: "cluster", x: 39, y: 42,
+      href: "Cl/UnCLAMP_P60334_BNcluster06.html" },
+    { id: "fmo1", label: "Fmo1", type: "protein", x: 145, y: 38,
+      href: "Pro/UnCLAMP_P50285.html" },
+    { id: "lrrc58", label: "Lrrc58", type: "cluster", x: 138, y: 116,
+      href: "Cl/UnCLAMP_Q3UGP9_BPcluster02.html" },
+    { id: "csad", label: "Csad", type: "protein", x: 48, y: 120,
+      href: "Pro/UnCLAMP_Q9DBE0.html" },
+
+    // Ophthalmate triangle near the upper middle.
+    { id: "ophthalmate", label: "Ophthalmate", type: "metabolite", x: 228, y: 84, hub: true,
+      href: "S/UnCLAMP_Ophthalmate.html" },
+    { id: "bckdk", label: "Bckdk", type: "cluster", x: 191, y: 42,
+      href: "Cl/UnCLAMP_O55028_LPcluster02.html" },
+    { id: "bckdha", label: "Bckdha", type: "cluster", x: 272, y: 50,
+      href: "Cl/UnCLAMP_Q3U3J1_LPcluster01.html" },
+
+    // Interlocking acetyl networks arranged as triangles, squares and parallelograms.
+    { id: "nat8l", label: "Nat8l", type: "protein", x: 164, y: 132,
+      href: "Pro/UnCLAMP_Q3UGX3.html" },
+    { id: "acetyl-glutamate", label: "Acetyl-glutamate", type: "metabolite", x: 96, y: 166,
+      href: "S/UnCLAMP_N-Acetyl-DL-glutamic-acid.html" },
+    { id: "acy1", label: "Acy1", type: "protein", x: 72, y: 221, hub: true,
+      href: "Pro/UnCLAMP_Q99JW2.html" },
+    { id: "acetyl-methionine", label: "Acetyl-methionine", type: "metabolite", x: 28, y: 184,
+      href: "S/UnCLAMP_N-Acetyl-DL-methionine.html" },
+    { id: "acetyl-serine", label: "Acetyl-serine", type: "metabolite", x: 30, y: 269,
+      href: "S/UnCLAMP_N-Acetyl-DL-serine.html" },
+    { id: "acetyl-glutamine", label: "Acetyl-glutamine", type: "cluster", x: 138, y: 243,
+      href: "Cl/UnCLAMP_Q9JIZ0_LPcluster03.html" },
+    { id: "acetyl-histidine", label: "Acetyl-histidine", type: "cluster", x: 112, y: 290,
+      href: "Cl/UnCLAMP_Q9JIZ0_LPcluster04.html" },
+
+    { id: "nat8f1", label: "Nat8f1", type: "protein", x: 214, y: 211, hub: true,
+      href: "Pro/UnCLAMP_Q9JIZ0.html" },
+    { id: "acetyl-lysine", label: "Acetyl-lysine", type: "cluster", x: 286, y: 160,
+      href: "Cl/UnCLAMP_Q9JIZ0_LPcluster02.html" },
+    { id: "acetyl-leucine", label: "Acetyl-leucine", type: "feature", x: 220, y: 288,
+      href: "MF/UnCLAMP_MassFeature114_LN.html" },
+    { id: "acetyl-phenylalanine", label: "N-Acetyl-L-phenylalanine", type: "metabolite", x: 318, y: 213,
+      href: "S/UnCLAMP_N-Acetyl-L-phenylalanine.html" },
+    { id: "acetyl-asparagine", label: "Acetyl-asparagine", type: "feature", x: 268, y: 283,
+      href: "MF/UnCLAMP_MassFeature217_LN.html" },
+    { id: "acy3", label: "Acy3", type: "protein", x: 387, y: 245,
+      href: "Pro/UnCLAMP_Q91XE4.html" },
+    { id: "mz350", label: "m/z 350.10218 ESI+", type: "cluster", x: 468, y: 192,
+      href: "Cl/UnCLAMP_Q91XE4_LPcluster07.html" },
+
+    // Ces2h hub with mass features placed on an irregular polygon.
+    { id: "ces2h", label: "Ces2h", type: "protein", x: 395, y: 86, hub: true,
+      href: "Pro/UnCLAMP_F6Z9B9.html" },
+  ];
+
+  const CES_FEATURES = [
+    { name: "MassFeature47_LP", x: 395, y: 28 },
+    { name: "MassFeature76_LP", x: 429, y: 35 },
+    { name: "MassFeature101_LP", x: 456, y: 53 },
+    { name: "MassFeature130_LP", x: 468, y: 79 },
+    { name: "MassFeature118_LP", x: 464, y: 107 },
+    { name: "MassFeature292_LP", x: 444, y: 129 },
+    { name: "MassFeature234_LP", x: 413, y: 142 },
+    { name: "MassFeature349_LP", x: 377, y: 142 },
+    { name: "MassFeature515_LP", x: 346, y: 129 },
+    { name: "MassFeature806_LP", x: 326, y: 107 },
+    { name: "MassFeature541_LP", x: 322, y: 79 },
+    { name: "MassFeature597_LN", x: 334, y: 53 },
+    { name: "MassFeature351_LP", x: 361, y: 35 }
+  ];
+  CES_FEATURES.forEach((item, index) => {
+    NODES.push({
+      id: `ces-feature-${index}`, label: item.name, type: "feature",
+      x: item.x, y: item.y,
+      href: `MF/UnCLAMP_${item.name}.html`, small: true
+    });
+  });
+
+  // Only include the specified relationships. Unrelated groups remain separate.
+  // The physical protein–protein association is distinct from covariation.
+  const EDGES = [
+    ["hypotaurine", "cdo1"], ["hypotaurine", "fmo1"],
+    ["hypotaurine", "lrrc58"], ["hypotaurine", "csad"],
+    ["nat8f1", "acetyl-glutamine"], ["nat8f1", "acetyl-lysine"],
+    ["nat8f1", "acetyl-histidine"], ["nat8f1", "acetyl-leucine"],
+    ["nat8f1", "acetyl-phenylalanine"], ["nat8f1", "acetyl-asparagine"],
+    ["acetyl-phenylalanine", "acy3"], ["acetyl-lysine", "acy3"],
+    ["acy3", "mz350"],
+    ...CES_FEATURES.map((_, i) => ["ces2h", `ces-feature-${i}`]),
+    ["nat8l", "acetyl-glutamate"],
+    ["acy1", "acetyl-histidine"], ["acy1", "acetyl-glutamate"],
+    ["acy1", "acetyl-methionine"], ["acy1", "acetyl-glutamine"],
+    ["acy1", "acetyl-serine"],
+    ["ophthalmate", "bckdk"], ["ophthalmate", "bckdha"],
+    ["bckdk", "bckdha", "physical"]
+  ];
+
+  const css = getComputedStyle(document.documentElement);
+  const COLORS = {
+    protein: css.getPropertyValue("--pro").trim() || "#13813d",
+    cluster: css.getPropertyValue("--cl").trim() || "#c4661a",
+    feature: css.getPropertyValue("--mf").trim() || "#1a5a96",
+    metabolite: css.getPropertyValue("--met").trim() || "#852b8f"
+  };
+  const TYPE_NAMES = { protein: "Protein", cluster: "Correlation cluster",
+                       feature: "Mass feature", metabolite: "Metabolite" };
+  const ns = "http://www.w3.org/2000/svg";
+  const make = (tag, attrs = {}) => {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    return el;
+  };
+  const byId = new Map(NODES.map(n => [n.id, n]));
+  const edgeItems = [];
+  const nodeItems = new Map();
+  const bgLayer = make("g", { class: "network-bg", "aria-hidden": "true" });
+  const edgesLayer = make("g", { "aria-hidden": "true" });
+  const nodesLayer = make("g");
+  svg.append(bgLayer, edgesLayer, nodesLayer);
+
+  // Decorative nodes are placed in the largest gaps between the real nodes.
+  // These dots and links do not represent measured associations.
+  const BG_DOTS = [
+    { x: 225, y: 148, r: 2.2 }, { x: 469, y: 282, r: 2.0 }, { x: 153, y: 188, r: 1.9 },
+    { x: 411, y: 196, r: 2.1 }, { x: 265, y: 228, r: 2.2 }, { x: 273, y: 110, r: 2.0 },
+    { x: 361, y: 190, r: 1.9 }, { x: 181, y: 88, r: 2.1 }, { x: 439, y: 240, r: 2.2 },
+    { x: 331, y: 274, r: 2.0 }, { x: 93, y: 122, r: 1.9 }, { x: 113, y: 206, r: 2.1 },
+    { x: 187, y: 252, r: 2.2 }, { x: 327, y: 166, r: 2.0 }, { x: 191, y: 172, r: 1.9 },
+    { x: 133, y: 76, r: 2.1 }, { x: 261, y: 190, r: 2.2 }, { x: 203, y: 118, r: 2.0 },
+    { x: 101, y: 27, r: 1.9 }, { x: 349, y: 238, r: 2.1 }, { x: 225, y: 24, r: 2.2 },
+    { x: 298, y: 24, r: 2.0 }, { x: 50, y: 150, r: 1.9 }, { x: 75, y: 266, r: 2.1 }
+  ];
+  const BG_LINKS = [
+    [7,17], [0,17], [4,16], [9,19], [2,14], [0,14], [6,13],
+    [2,11], [7,15], [6,19], [3,6], [10,22], [1,8], [3,8],
+    [0,16], [14,17], [15,18], [10,15], [0,5], [13,16], [5,17],
+    [11,23], [14,16], [2,12], [20,21], [3,19], [13,19], [7,20],
+    [5,13], [4,9], [4,12], [11,22], [11,12], [2,10], [5,21],
+    [1,3], [12,23]
+  ];
+  BG_LINKS.forEach(([aIdx, bIdx]) => {
+    const a = BG_DOTS[aIdx], b = BG_DOTS[bIdx];
+    bgLayer.appendChild(make("line", { class: "bg-link", x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+  });
+  BG_DOTS.forEach(d => {
+    bgLayer.appendChild(make("circle", { class: "bg-halo", cx: d.x, cy: d.y, r: d.r + 2.2 }));
+    bgLayer.appendChild(make("circle", { class: "bg-dot", cx: d.x, cy: d.y, r: d.r }));
+  });
+
+  function straightPath(a, b) {
+    return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+  }
+
+  EDGES.forEach(([from, to, relationship], i) => {
+    const a = byId.get(from), b = byId.get(to);
+    if (!a || !b) return;
+    const group = make("g", { class: "network-edge" + (relationship === "physical" ? " physical" : "") });
+    const d = straightPath(a, b);
+    group.appendChild(make("path", { class: "link-base", d }));
+    // A moving bright dash gives the appearance of signal moving between nodes, even on straight edges.
+    // Staggered so it never lights up the whole diagram simultaneously.
+    if (relationship !== "physical" && (i % 2 === 0 || i === 11 || i === 12)) {
+      const flow = make("path", { class: "link-flow", d, pathLength: "100" });
+      flow.style.setProperty("--flow-delay", `${(i * -.63).toFixed(2)}s`);
+      group.appendChild(flow);
+    }
+    edgesLayer.appendChild(group);
+    edgeItems.push({ from, to, el: group });
+  });
+
+  function highlight(id) {
+    for (const item of edgeItems) {
+      item.el.classList.toggle("is-related", id != null && (item.from === id || item.to === id));
+    }
+    for (const [nodeId, el] of nodeItems) {
+      el.classList.toggle("is-related", id != null && edgeItems.some(
+        e => (e.from === id && e.to === nodeId) || (e.to === id && e.from === nodeId)));
+    }
+  }
+
+  function reveal(n, anchor) {
+    const nodeRect = anchor.getBoundingClientRect();
+    const rootRect = root.getBoundingClientRect();
+    tooltip.querySelector(".node-name").textContent = n.label;
+    tooltip.querySelector(".node-kind").textContent = TYPE_NAMES[n.type] +
+      (n.id === "bckdk" ? " · Physically associated with Bckdha" :
+       n.id === "bckdha" ? " · Physically associated with Bckdk" : "");
+    tooltip.style.setProperty("--tooltip-color", COLORS[n.type]);
+    tooltip.hidden = false;
+    const x = nodeRect.left + nodeRect.width / 2 - rootRect.left;
+    const y = nodeRect.top + nodeRect.height / 2 - rootRect.top;
+    const half = tooltip.offsetWidth / 2 + 8;
+    tooltip.style.left = `${Math.min(Math.max(x, half), rootRect.width - half)}px`;
+    tooltip.classList.toggle("below", y < 48);
+    tooltip.style.top = `${y < 48 ? y + 14 : y - 14}px`;
+    highlight(n.id);
+  }
+  function conceal() {
+    tooltip.hidden = true;
+    highlight(null);
+  }
+
+  NODES.forEach(n => {
+    const rad = n.hub ? 10.2 : (n.small ? 4.8 : 6.0);
+    const a = make("a", { href: n.href, class: "network-link",
+      "aria-label": `${n.label} — ${TYPE_NAMES[n.type]}`, tabindex: "0" });
+    a.style.setProperty("--node-color", COLORS[n.type]);
+    a.appendChild(make("title")).textContent = `${n.label} (${TYPE_NAMES[n.type]})`;
+    a.appendChild(make("circle", { class: "node-halo", cx: n.x, cy: n.y, r: rad + 8 }));
+    a.appendChild(make("circle", { class: "node-core", cx: n.x, cy: n.y, r: rad }));
+    a.appendChild(make("circle", { class: "node-reflection", cx: n.x - rad * .22,
+       cy: n.y - rad * .29, r: Math.max(1.2, rad * .25) }));
+    a.appendChild(make("circle", { class: "node-hit", cx: n.x, cy: n.y,
+      r: n.small ? 12 : 14 }));
+    a.addEventListener("pointerenter", () => reveal(n, a));
+    a.addEventListener("pointerleave", conceal);
+    a.addEventListener("focus", () => reveal(n, a));
+    a.addEventListener("blur", conceal);
+    nodesLayer.appendChild(a);
+    nodeItems.set(n.id, a);
+  });
+  root.addEventListener("pointerleave", conceal);
+  // Keep a tooltip aligned when page dimensions change while a node has focus.
+  window.addEventListener("resize", () => {
+    const selected = document.activeElement;
+    if (selected && selected.classList && selected.classList.contains("network-link")) {
+      const n = NODES.find(n => nodeItems.get(n.id) === selected);
+      if (n) reveal(n, selected);
+    } else conceal();
+  });
+})();
+</script>
+
+</body>
+</html>
